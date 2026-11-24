@@ -5,7 +5,7 @@ import kotlin.math.hypot
 import kotlin.math.sqrt
 
 /**
- * Per-user 3D face model for mode C (design doc §11.5): landmark positions in head axes (cm), in [LANDMARKS] order,
+ * Per-user 3D face model for mode C (design doc §4.4): landmark positions in head axes (cm), in [LANDMARKS] order,
  * and α_ref, the head flexion measured at the front calibration step (taken as upright).
  */
 class FaceModel(val points: List<DoubleArray>, val alphaRefDeg: Double, val reprojRms: Double) {
@@ -70,7 +70,7 @@ class Reconstruction(val points: List<DoubleArray>, val reprojRms: Double, val v
 }
 
 /**
- * Recovers the user's 3D landmark layout from the calibration views (design doc §11.5). Rotations are fixed to
+ * Recovers the user's 3D landmark layout from the calibration views (design doc §4.4). Rotations are fixed to
  * the sensor values; landmark positions and per-view translations are fitted by Levenberg–Marquardt to the
  * detected pixel positions, with a weak prior toward [FaceModel.GENERIC_POINTS]. Pure logic.
  */

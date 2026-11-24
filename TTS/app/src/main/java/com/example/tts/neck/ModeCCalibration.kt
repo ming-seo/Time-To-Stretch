@@ -6,7 +6,7 @@ import java.io.File
 import java.util.Locale
 import kotlin.math.abs
 
-/** Mode C calibration steps (design doc §11.4): target face pitch/yaw relative to the camera (°). */
+/** Mode C calibration steps (design doc §4.3): target face pitch/yaw relative to the camera (°). */
 enum class CalibrationStep(@StringRes val label: Int, val pitch: Double, val yaw: Double) {
     FRONT(R.string.step_front, 0.0, 0.0),
     UP_22(R.string.step_up_22, -22.5, 0.0),
@@ -143,7 +143,7 @@ class ModeCCalibration {
 
         /**
          * Writes `calib_c_<name>.csv` (one row per step) and `calib_c_<name>_model.csv` (landmark 3D positions in cm,
-         * then summary rows with the value in the x column) for offline analysis (design doc §11.5, §11.7).
+         * then summary rows with the value in the x column) for offline analysis (design doc §4.4, §11).
          */
         fun writeCsv(dir: File, name: String, results: List<StepResult>, rec: Reconstruction, alphaRefDeg: Double, focalPx: Double) {
             fun fmt(v: Double) = String.format(Locale.US, "%.3f", v)

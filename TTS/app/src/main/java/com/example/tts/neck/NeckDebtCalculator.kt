@@ -2,11 +2,11 @@ package com.example.tts.neck
 
 import kotlin.math.max
 
-/** Mode A posture state of one 60-second cycle (design doc §4.2). */
+/** Mode A posture state of one 60-second cycle (design doc §6). */
 enum class NeckState { BENT, UPRIGHT, NOT_IN_USE, STATIC_DEVICE, SUPINE_LIKE, SIDE_LYING_LIKE }
 
 /**
- * Judges each cycle and updates the neck debt D_n (design doc §4.6). Pure logic, no Android dependencies.
+ * Judges each cycle and updates the neck debt D_n (design doc §6). Pure logic, no Android dependencies.
  * With a neck angle for the cycle (camera burst, or g(CATA) with or without the burst residual), a cycle is
  * BENT when it is ≥ [bentNeckDeg] and adds the Hansraj load weight; without one, the SmartPose default
  * (CATA ≥ 56°) adds [bentIncrement]. When at least [lyingMinFraction] of the valid windows are lying (SUPINE or

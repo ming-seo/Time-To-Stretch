@@ -6,7 +6,7 @@ import kotlin.math.min
 import kotlin.math.sqrt
 
 /**
- * Per-user mapping g(): θ_neck ≈ slope·θ_phone + intercept (design doc §4.5), fitted by least squares
+ * Per-user mapping g(): θ_neck ≈ slope·θ_phone + intercept (design doc §5.1), fitted by least squares
  * over all (phone tilt, neck angle) pairs from the camera bursts. Keeps only running sums. Immutable.
  */
 data class NeckMapping(

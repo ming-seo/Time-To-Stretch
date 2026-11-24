@@ -16,7 +16,7 @@ class FacePose(
 )
 
 /**
- * Perspective-n-point for mode C (design doc §11.6): finds the head→camera rotation and translation that best
+ * Perspective-n-point for mode C (design doc §4.5): finds the head→camera rotation and translation that best
  * reproject the face model's landmarks onto the detected ones. Pure logic, no Android dependencies.
  * Landmark lists follow [FaceModel.LANDMARKS] order: 0 left eye, 1 right eye, 2 nose base, ...
  */

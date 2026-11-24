@@ -5,7 +5,7 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * Guided g() calibration (design doc §11.11): for each target phone tilt, collects θ_C while the user reads the screen
+ * Guided g() calibration (design doc §5.3): for each target phone tilt, collects θ_C while the user reads the screen
  * naturally and turns it into one (phone tilt, θ_C) pair. A frame is valid when the tilt is within
  * ±[TILT_TOLERANCE_DEG] of the target and the mode C pose has reprojection RMS ≤ [FaceModel.MAX_RMS_PX]. A step
  * collects for [STEP_MS] from its first valid frame and needs [MIN_FRAMES] valid frames, otherwise the window starts

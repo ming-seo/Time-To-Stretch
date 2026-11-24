@@ -1,4 +1,4 @@
-"""Mode B / mode C comparison and face-angle validation (design doc §11.7).
+"""Mode B / mode C comparison and face-angle validation (design doc §11).
 
 Inputs are the CSV files the collection screen writes to neck_logs/ (adb pull):
   frames_<session>.csv      one row per camera frame (mode B and mode C columns)

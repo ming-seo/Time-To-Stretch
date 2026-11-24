@@ -86,7 +86,7 @@ class NeckSensingService : Service(), SensorEventListener {
         debt = prefs().getFloat(NeckDebtCalculator.KEY_DEBT, 0f).toDouble()
         mapping = NeckMapping.load(prefs())
         if (prefs().getString(KEY_G_SOURCE, null) != G_SOURCE_MODE_C) {
-            // g() fitted on mode B neck angles must not mix with mode C pairs (design doc §11.10): start over once.
+            // g() fitted on mode B neck angles must not mix with mode C pairs (design doc §5.2): start over once.
             mapping = NeckMapping()
             mapping.save(prefs())
             prefs().edit().putString(KEY_G_SOURCE, G_SOURCE_MODE_C).apply()
@@ -164,7 +164,7 @@ class NeckSensingService : Service(), SensorEventListener {
         logger.logWindow(window)
         maybeStartSample(window)
         if (cycle != null) {
-            // Re-read: the g() calibration on the collection screen may have replaced it (design doc §11.11).
+            // Re-read: the g() calibration on the collection screen may have replaced it (design doc §5.2).
             mapping = NeckMapping.load(prefs())
             val gCata = cycle.cata?.let { mapping.predict(it) }
             val neck = estimator.estimate(cycle, mapping)

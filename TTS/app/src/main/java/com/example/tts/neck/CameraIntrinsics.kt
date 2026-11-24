@@ -6,7 +6,7 @@ import android.hardware.camera2.CameraManager
 import android.os.Build
 import kotlin.math.max
 
-/** Front camera focal length for mode C (design doc §11.3). The principal point is taken as the image center. */
+/** Front camera focal length for mode C (design doc §4.2). The principal point is taken as the image center. */
 object CameraIntrinsics {
 
     /** Focal length (px) on the sensor array of [width]×[height], and where it came from ("intrinsic" / "focal_length"). */

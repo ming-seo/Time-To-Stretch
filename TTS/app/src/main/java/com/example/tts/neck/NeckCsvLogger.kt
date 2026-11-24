@@ -50,7 +50,7 @@ class NeckCsvLogger(context: Context) {
         c.startMs,
     )
 
-    /** Mode C camera bursts (design doc §11.10); a new file prefix because the columns differ from mode B's `samples_*`. */
+    /** Mode C camera bursts (design doc §4.6); a new file prefix because the columns differ from mode B's `samples_*`. */
     fun logSample(s: FaceSample) = append(
         "samples_c",
         SAMPLE_HEADER,

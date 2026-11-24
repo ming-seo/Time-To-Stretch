@@ -35,7 +35,7 @@ data class FaceSample(
     /** Frames with a mode C estimate (face model pose with reprojection RMS ≤ [FaceModel.MAX_RMS_PX], gravity). */
     val validFrames: Int,
     val phoneTilt: Double?,
-    /** Mode C head flexion θ_C (°), used as the cycle's neck angle (design doc §11.10). */
+    /** Mode C head flexion θ_C (°), used as the cycle's neck angle (design doc §4.6). */
     val neckDeg: Double?,
     /** ML Kit face pitch (°). */
     val facePitch: Double?,
@@ -54,7 +54,7 @@ data class FaceSample(
 }
 
 /**
- * Mode C measurement from inside [NeckSensingService] (design doc §11.10): opens the front camera (analysis only,
+ * Mode C measurement from inside [NeckSensingService] (design doc §4.6): opens the front camera (analysis only,
  * no preview) for [burstMs], runs face detection at about [fps], estimates θ_C per frame by PnP on the user's
  * face model and reports the medians. Runs on the main thread; [gravity] supplies the service's latest gravity vector.
  */

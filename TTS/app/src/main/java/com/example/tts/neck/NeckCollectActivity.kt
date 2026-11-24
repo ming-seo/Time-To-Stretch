@@ -61,7 +61,7 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
     private var lastPoseMs = 0L
 
     private lateinit var btnCalibrateG: Button
-    /** g() calibration in progress (design doc §11.11); null when not calibrating. */
+    /** g() calibration in progress (design doc §5.3); null when not calibrating. */
     private var calibrationG: GCalibration? = null
 
     /** Latest gravity vector; replaced (not mutated) so the analysis thread reads a consistent copy. */
@@ -182,7 +182,7 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         message?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
     }
 
-    /** Feeds one frame to the mode C calibration (design doc §11.4); after the last step builds the face model. */
+    /** Feeds one frame to the mode C calibration (design doc §4.3); after the last step builds the face model. */
     private fun updateCalibrationC(
         tsMs: Long,
         gravity: FloatArray?,
@@ -203,7 +203,7 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         }
     }
 
-    /** Reconstructs the face model (design doc §11.5), writes the calibration CSVs, and stores the model if it is consistent. */
+    /** Reconstructs the face model (design doc §4.4), writes the calibration CSVs, and stores the model if it is consistent. */
     private fun finishCalibrationC(cal: ModeCCalibration, imageWidth: Int, imageHeight: Int) {
         stopCalibrationC(null)
         val f = focalPx ?: return
@@ -266,7 +266,7 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         message?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
     }
 
-    /** Feeds one frame to the g() calibration (design doc §11.11); after the last step replaces the stored g(). */
+    /** Feeds one frame to the g() calibration (design doc §5.3); after the last step replaces the stored g(). */
     private fun updateCalibrationG(tsMs: Long, gravity: FloatArray?, pose: FacePose?, neckC: Double?) {
         val cal = calibrationG ?: return
         val tilt = gravity?.let { TiltCalculator.tiltDegrees(it[0], it[1], it[2]) }
@@ -439,7 +439,7 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         btnRecord.text = getString(R.string.record_stop, r.frameCount)
     }
 
-    /** Mode C face pose by PnP on the user's face model (design doc §11.6); null without model, focal length or landmarks. */
+    /** Mode C face pose by PnP on the user's face model (design doc §4.5); null without model, focal length or landmarks. */
     private fun estimateModeC(tsMs: Long, face: FaceFeatures?, imageWidth: Int, imageHeight: Int): FacePose? {
         val model = faceModel ?: return null
         val f = focalPx ?: return null
@@ -453,7 +453,7 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         return pose
     }
 
-    /** θ_C: head flexion relative to gravity minus α_ref (design doc §11.3). */
+    /** θ_C: head flexion relative to gravity minus α_ref (design doc §4.2). */
     private fun modeCFlexion(pose: FacePose, gravity: FloatArray): Double =
         ModeCGeometry.headFlexion(pose.rotation, gravity[0], gravity[1], gravity[2]) - faceModel!!.alphaRefDeg
 

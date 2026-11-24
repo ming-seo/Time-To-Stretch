@@ -8,7 +8,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Mode C geometry (design doc §11.3). Pure logic, no Android dependencies.
+ * Mode C geometry (design doc §4.2). Pure logic, no Android dependencies.
  * Matrices are row-major DoubleArray(9), vectors DoubleArray(3).
  * Camera axes: x image right, y down, z forward. Head axes: the camera axes at the front calibration step.
  */
