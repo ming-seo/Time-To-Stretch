@@ -1,12 +1,15 @@
 """Writes the catalog images as VectorDrawables and an HTML preview.
 
-    python3 tools/stretch_figures/make.py --preview out.html [--res DIR] [prefixes...]
+    python3 tools/stretch_figures/make.py --preview out.html [--res DIR] [--excluded] [prefixes...]
 
 Without --res only the preview is written. Prefixes (e.g. c02) limit the output.
+--excluded draws only the exercises taken out of the catalog (excluded/poses_excluded.py),
+for --res tools/stretch_figures/excluded/drawable.
 """
 import argparse
 import html
 import pathlib
+import sys
 from collections import defaultdict
 
 from figure import render
@@ -18,9 +21,15 @@ def main():
     ap.add_argument("prefixes", nargs="*", help="only poses whose key starts with one of these")
     ap.add_argument("--res", help="drawable directory to write stretch_<name>.xml into")
     ap.add_argument("--preview", help="HTML preview path")
+    ap.add_argument("--excluded", action="store_true", help="draw the excluded exercises instead")
     args = ap.parse_args()
 
-    names = [n for n in POSES if not args.prefixes or n.startswith(tuple(args.prefixes))]
+    kept = set(POSES)
+    if args.excluded:
+        sys.path.insert(0, str(pathlib.Path(__file__).parent / "excluded"))
+        import poses_excluded  # noqa: F401  (adds the excluded poses to POSES)
+    names = [n for n in POSES if (n not in kept) == args.excluded
+             and (not args.prefixes or n.startswith(tuple(args.prefixes)))]
     rows = defaultdict(lambda: defaultdict(list))
     for name in names:
         pose = POSES[name]

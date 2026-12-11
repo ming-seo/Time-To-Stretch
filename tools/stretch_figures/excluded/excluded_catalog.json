@@ -1,0 +1,1038 @@
+{
+ "doc": "docs/design/stretch-catalog.md §12",
+ "note": {
+  "ko": "카메라로 확인할 수 없어 앱 카탈로그에서 뺀 동작. 형식은 stretch_catalog.json의 exercises와 같고 그림은 drawable/에 있다.",
+  "en": "Exercises taken out of the app catalog because a phone camera cannot check them. Same format as exercises in stretch_catalog.json; images are in drawable/."
+ },
+ "exercises": [
+  {
+   "id": "c25",
+   "name": {
+    "ko": "의자에 앉아 상체 숙이기",
+    "en": "Seated forward bend"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "N",
+     "item": "몸 앞으로 굽히기(의자)",
+     "video": "wx2v-DU9kr8",
+     "time": "0:40~0:52"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "손을 무릎에 두고 반쯤 숙임",
+      "en": "Hands on the knees, bend halfway"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c25_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "상체를 허벅지 가까이까지 천천히 내림",
+      "en": "Lower the upper body slowly close to the thighs"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c25_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "wx2v-DU9kr8",
+       "time": "0:40~0:52"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "손이 바닥을 향하게 끝까지",
+      "en": "Bend fully, hands toward the floor"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c25_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   },
+   "excludedReason": {
+    "ko": "앉아서 숙이는 방향이 카메라 쪽이라 숙인 정도를 정면 화면으로 재기 어렵다.",
+    "en": "Seated forward bend toward the camera: the front view cannot measure how far the user bends."
+   }
+  },
+  {
+   "id": "c26",
+   "name": {
+    "ko": "의자 짚고 상체 숙이기",
+    "en": "Forward bend with hands on a chair"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "BACK_THIGH",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.4 ⑥"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자 등받이(높은 곳)를 짚고 숙임",
+      "en": "Hold the chair backrest (higher) and bend"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c26_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리를 넓게 벌리고 의자를 짚고 숙임(등은 조금 젖히듯)",
+      "en": "Feet wide, hands on the chair, bend with the back slightly arched"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c26_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ⑥"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c26_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   },
+   "excludedReason": {
+    "ko": "짚는 의자가 몸과 카메라 사이에 와서 몸을 가린다.",
+    "en": "The chair the user leans on stands between the body and the camera."
+   }
+  },
+  {
+   "id": "c32",
+   "name": {
+    "ko": "벽 짚고 다리 뒤로 빼 종아리 늘리기",
+    "en": "Wall calf stretch"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "뒤로 뺀 다리",
+    "en": "the leg stepped back"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "다리4"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "하는 쪽 다리를 조금만 뒤로",
+      "en": "Step the working leg back only a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c32_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리를 뒤로 보내 종아리를 늘림",
+      "en": "Step the leg back to stretch the calf"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c32_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "다리4"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "더 멀리, 뒤꿈치는 바닥에 붙인 채",
+      "en": "Step farther back, keeping the heel on the floor"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c32_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   },
+   "excludedReason": {
+    "ko": "늘이는 종아리·발목이 화면 밖이고, 짚는 벽이 카메라 쪽에 온다.",
+    "en": "The stretched calf and ankle are out of frame, and the wall is on the camera side."
+   }
+  },
+  {
+   "id": "c33",
+   "name": {
+    "ko": "뒤꿈치 바닥에 대고 발끝 들기",
+    "en": "Heel down, toes up"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "발끝을 든 다리",
+    "en": "the leg with toes up"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE",
+    "BACK_THIGH"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 종아리 스트레칭"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "발끝만 조금 듦",
+      "en": "Lift only the toes a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c33_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "반대 무릎을 굽히며 발끝을 위로",
+      "en": "Bend the other knee and lift the toes"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c33_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 종아리"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "상체를 조금 앞으로 숙여 끝까지",
+      "en": "Lean the upper body forward a little, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c33_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   },
+   "excludedReason": {
+    "ko": "늘이는 종아리·발목이 화면 밖이다.",
+    "en": "The stretched calf and ankle are out of frame."
+   }
+  },
+  {
+   "id": "c34",
+   "name": {
+    "ko": "앉아서 발끝 몸쪽으로 당기기",
+    "en": "Seated toes-toward-body pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "당기는 다리",
+    "en": "the leg being pulled"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K1",
+     "item": "⑧(한 발씩 번갈아)"
+    },
+    {
+     "source": "N",
+     "item": "비복근(의자)(다리 들어 양발 동시)",
+     "video": "bWmGuFHik6A",
+     "time": "0:33~0:51"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "발을 바닥에 둔 채 발끝을 몸쪽으로",
+      "en": "Foot on the floor, pull the toes toward the body"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c34_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "⑧"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "의자를 잡고 다리를 펴서 든 채 발끝을 당김",
+      "en": "Hold the chair, raise the straight leg and pull the toes"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c34_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "bWmGuFHik6A",
+       "time": "0:33~0:51"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c34_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   },
+   "excludedReason": {
+    "ko": "늘이는 종아리·발목이 화면 밖이다.",
+    "en": "The stretched calf and ankle are out of frame."
+   }
+  },
+  {
+   "id": "c35",
+   "name": {
+    "ko": "발등 바닥에 대고 눌러 늘리기",
+    "en": "Top-of-foot press"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "뒤로 뺀 발",
+    "en": "the foot stepped back"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "N",
+     "item": "발가락 폄근(의자)",
+     "video": "YRrAjY5OybY",
+     "time": "0:27~0:40"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자를 잡고 발등을 바닥에 가볍게 댐",
+      "en": "Hold a chair and lightly put the top of the foot on the floor"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c35_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "발목을 천천히 눌러 늘림",
+      "en": "Press the ankle slowly to stretch"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c35_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "YRrAjY5OybY",
+       "time": "0:27~0:40"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c35_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   },
+   "excludedReason": {
+    "ko": "늘이는 발등·발목이 화면 밖이다.",
+    "en": "The stretched instep and ankle are out of frame."
+   }
+  }
+ ]
+}

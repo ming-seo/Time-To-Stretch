@@ -20,7 +20,7 @@ class StretchCatalogTest {
 
     @Test
     fun parsesAllExercisesWithUniqueIds() {
-        assertEquals(37, catalog.exercises.size)
+        assertEquals(31, catalog.exercises.size)
         assertEquals(catalog.exercises.size, catalog.exercises.map { it.id }.toSet().size)
     }
 
