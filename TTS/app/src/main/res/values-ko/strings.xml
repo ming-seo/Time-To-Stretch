@@ -17,7 +17,7 @@
     <string name="status_tracking_detail">앱을 닫아도 계속 잽니다</string>
     <string name="status_starting">시작 중…</string>
     <string name="main_until_reminder">스트레칭 알림까지</string>
-    <string name="main_total_caption">목 기울기와 앉은 시간 부담의 합이 30이 되면 알림이 와요</string>
+    <string name="main_total_caption">목 기울기가 %1$d, 앉은 시간이 %2$d이 되면 각각 알림이 와요</string>
     <string name="main_section_tracking">측정</string>
     <string name="main_background_tracking">백그라운드 측정</string>
     <string name="main_tracking_footer">앱을 닫아도 휴대폰이 목 기울기와 앉아 있는 시간을 계속 잽니다.</string>

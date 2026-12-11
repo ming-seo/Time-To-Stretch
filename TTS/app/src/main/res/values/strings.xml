@@ -18,7 +18,7 @@
     <string name="status_tracking_detail">Continues when the app is closed</string>
     <string name="status_starting">Starting…</string>
     <string name="main_until_reminder">Until stretch reminder</string>
-    <string name="main_total_caption">You\'ll get a reminder when neck tilt and sitting strain add up to 30</string>
+    <string name="main_total_caption">You\'ll get a separate reminder when neck tilt reaches %1$d or sitting time reaches %2$d</string>
     <string name="main_section_tracking">Tracking</string>
     <string name="main_background_tracking">Background tracking</string>
     <string name="main_tracking_footer">Your phone keeps tracking neck tilt and sitting time even when the app is closed.</string>

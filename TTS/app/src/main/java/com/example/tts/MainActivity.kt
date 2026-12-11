@@ -41,9 +41,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tracker: SedentaryTracker
     private lateinit var statusDot: View
     private lateinit var tvStatus: TextView
-    private lateinit var tvTotal: TextView
-    private lateinit var tvThreshold: TextView
-    private lateinit var progressTotal: LinearProgressIndicator
+    private lateinit var tvNeckTotal: TextView
+    private lateinit var progressNeck: LinearProgressIndicator
+    private lateinit var tvSitTotal: TextView
+    private lateinit var progressSit: LinearProgressIndicator
     private lateinit var switchMonitoring: SwitchCompat
     private lateinit var tvNeckDebt: TextView
     private lateinit var tvSitDebt: TextView
@@ -82,9 +83,10 @@ class MainActivity : AppCompatActivity() {
         tracker = SedentaryTracker(this)
         statusDot = findViewById(R.id.statusDot)
         tvStatus = findViewById(R.id.tvStatus)
-        tvTotal = findViewById(R.id.tvTotal)
-        tvThreshold = findViewById(R.id.tvThreshold)
-        progressTotal = findViewById(R.id.progressTotal)
+        tvNeckTotal = findViewById(R.id.tvNeckTotal)
+        progressNeck = findViewById(R.id.progressNeck)
+        tvSitTotal = findViewById(R.id.tvSitTotal)
+        progressSit = findViewById(R.id.progressSit)
         switchMonitoring = findViewById(R.id.switchMonitoring)
         tvNeckDebt = findViewById(R.id.tvNeckDebt)
         tvSitDebt = findViewById(R.id.tvSitDebt)
@@ -92,7 +94,10 @@ class MainActivity : AppCompatActivity() {
         tvLastEval = findViewById(R.id.tvLastEval)
         tvLog = findViewById(R.id.tvLog)
 
-        tvThreshold.text = "/ %.0f".format(Stretch.THRESHOLD)
+        findViewById<TextView>(R.id.tvNeckThreshold).text = "/ %.0f".format(Stretch.THRESHOLD_N)
+        findViewById<TextView>(R.id.tvSitThreshold).text = "/ %.0f".format(Stretch.THRESHOLD_S)
+        findViewById<TextView>(R.id.tvTotalCaption).text =
+            getString(R.string.main_total_caption, Stretch.THRESHOLD_N.toInt(), Stretch.THRESHOLD_S.toInt())
         switchMonitoring.setOnCheckedChangeListener { _, checked ->
             if (syncingSwitch) return@setOnCheckedChangeListener
             if (checked) turnOn() else {
@@ -229,13 +234,8 @@ class MainActivity : AppCompatActivity() {
         val dn = getSharedPreferences(NeckDebtCalculator.PREFS, MODE_PRIVATE)
             .getFloat(NeckDebtCalculator.KEY_DEBT, 0f).toDouble()
         val ds = tracker.getDebt()
-        val total = Stretch.W_N * dn + Stretch.W_S * ds
-        val fraction = (total / Stretch.THRESHOLD).coerceIn(0.0, 1.0)
-        tvTotal.text = ONE_DECIMAL.format(total)
-        progressTotal.setProgressCompat((fraction * progressTotal.max).toInt(), false)
-        progressTotal.setIndicatorColor(
-            ContextCompat.getColor(this, if (fraction >= WARN_FRACTION) R.color.orange else R.color.tint)
-        )
+        showProgress(dn, Stretch.THRESHOLD_N, tvNeckTotal, progressNeck)
+        showProgress(ds, Stretch.THRESHOLD_S, tvSitTotal, progressSit)
 
         tvNeckDebt.text = ONE_DECIMAL.format(dn)
         tvSitDebt.text = ONE_DECIMAL.format(ds)
@@ -250,6 +250,16 @@ class MainActivity : AppCompatActivity() {
         tvLog.text = tracker.getLog().lines().filter { it.isNotBlank() }
             .joinToString("\n") { describeLogLine(it) }
             .ifBlank { getString(R.string.no_records) }
+    }
+
+    /** One debt toward its own reminder threshold: value, bar, and orange once it is near. */
+    private fun showProgress(debt: Double, threshold: Double, value: TextView, bar: LinearProgressIndicator) {
+        val fraction = (debt / threshold).coerceIn(0.0, 1.0)
+        value.text = ONE_DECIMAL.format(debt)
+        bar.setProgressCompat((fraction * bar.max).toInt(), false)
+        bar.setIndicatorColor(
+            ContextCompat.getColor(this, if (fraction >= WARN_FRACTION) R.color.orange else R.color.tint)
+        )
     }
 
     /** Stored lines look like "STILL ENTER @ 18:59:33"; show them in plain words. */
