@@ -13,7 +13,7 @@
 | 변형(`Variant`) | 93개 — 동작마다 약·중·강 |
 | 카테고리 | `NECK` 16개, `FULL_BODY` 28개 (둘 다 속한 동작 13개) |
 | 그림 | 114장 (`res/drawable/stretch_*.xml`) |
-| 루틴(`Routine`) | 예시 2개 |
+| 루틴(`Routine`) | 기본 루틴 3개 (D_n 앉아서, D_s 앉아서, D_s 서서) |
 | 언어 | 모든 글이 한국어·영어 |
 
 **한 단위 = 변형 하나.** 화면에 동작 하나를 보여 주는 데 필요한 것(이름, 어떻게 하는지, 몇 초·몇 회, 그림, 쓰는 부위)이 `Exercise` + `Variant` 한 쌍에 다 있다.
@@ -45,7 +45,7 @@ StretchCatalog
 │        ├─ holdSec, reps, sets
 │        ├─ involved: List<InvolvedRegion>
 │        └─ images: List<String>
-├─ routines: List<Routine>              items: List<RoutineItem(exerciseId, intensity, side)>
+├─ routines: List<Routine>              category, posture, items: List<RoutineItem(exerciseId, intensity, side, reps)>
 ├─ generalCautions: List<Caution>       모든 동작 공통 주의사항
 ├─ sources: Map<String, SourceInfo>     출처 정보(표시용)
 └─ coverageExceptions                   동작이 3개 미만인 부위와 이유
@@ -101,15 +101,31 @@ StretchCatalog
 | 필드 | 뜻 |
 | --- | --- |
 | `id`, `name` | 루틴 id와 이름 |
-| `category` | `NECK` · `FULL_BODY` · `null` |
-| `items` | 순서대로 할 `RoutineItem(exerciseId, intensity, side)`. `side`는 한쪽 동작에만 있고(`LEFT`/`RIGHT`), 양쪽 동작은 `null` |
+| `category` | 어느 알림용인지: `NECK`(D_n) · `FULL_BODY`(D_s) · `null` |
+| `posture` | 루틴 전체를 하는 자세: `SITTING` · `STANDING` · `null`(상관없음). 모든 항목의 변형이 이 자세로 할 수 있다 |
+| `items` | 순서대로 할 `RoutineItem` 목록 |
 
-지금 들어 있는 예시
+`RoutineItem`
 
-| id | 구성 |
+| 필드 | 뜻 |
 | --- | --- |
-| `neck_break` (`NECK`) | c01 중 → c02 중 오른쪽 → c02 중 왼쪽 → c07 중 → c10 중 |
-| `full_body_break` (`FULL_BODY`) | c14 중 → c21 중 오·왼 → c24 중 → c31 중 오·왼 → c30 중 오·왼 |
+| `exerciseId`, `intensity` | 할 동작과 강도 |
+| `side` | 한쪽 동작은 `LEFT`/`RIGHT`(쪽마다 항목이 하나씩 있음), 양쪽 동작은 `null` |
+| `reps` | 이 루틴에서 쓸 반복 횟수. `null`이면 변형의 `reps`를 쓴다. 짧은 쉬는 시간용으로 줄일 때 쓴다(변형의 `reps` 이하) |
+
+기본 루틴 — 20~30분마다 하는 짧은 스트레칭용. 흔히 아는 동작으로, 카메라 판정 '가능'인 동작만 썼다.
+
+| id | 알림 · 자세 | 구성 (정적 1회, 동적 5회) | 시간 |
+| --- | --- | --- | --- |
+| `neck_sitting` | `NECK` · 앉아서 | c01 → c02 오·왼 → c06 → c08 오·왼 → c14 (모두 중) | 약 1분 40초 |
+| `full_body_sitting` | `FULL_BODY` · 앉아서 | c14 중 → c21 중 오·왼 → c22 중 오·왼 → c30 **약**(발을 의자에 올림) 오·왼 | 약 1분 35초 |
+| `full_body_standing` | `FULL_BODY` · 서서 | c14 → c21 오·왼 → c24 → c30 오·왼 → c37 (모두 중) | 약 1분 45초 |
+
+알림 종류와 지금 자세로 고르기:
+
+```kotlin
+val routine = catalog.routines.first { it.category == Category.FULL_BODY && it.posture == Posture.STANDING }
+```
 
 ---
 
@@ -210,15 +226,16 @@ fun Variant.allowed(doing: Side?, blocked: Set<BlockedPart>): Boolean =
 ### 6.4 걸리는 시간
 
 ```kotlin
-fun Exercise.seconds(v: Variant, secPerRep: Int = 2): Int {
+fun Exercise.seconds(v: Variant, reps: Int = v.reps, secPerRep: Int = 2): Int {
     val sides = if (sided) 2 else 1
     val directions = if (repsUnit == RepsUnit.PER_DIRECTION) 2 else 1
     val once = v.holdSec ?: secPerRep            // 동적 동작은 1회 시간이 데이터에 없음 → 가정값
-    return once * v.reps * v.sets * sides * directions
+    return once * reps * v.sets * sides * directions
 }
 ```
 
 - 정적: `holdSec × reps`(한쪽 동작은 × 2). 예: c02 중 = 15초 × 2회 × 2쪽 = 60초.
+- 루틴 항목은 한쪽씩 따로 들어 있으므로, 항목 하나의 시간은 `sides`를 1로 보고 `item.reps ?: v.reps`를 쓴다.
 - 동적: 1회에 걸리는 시간은 데이터에 없다. 구현에서 정해야 한다.
 
 ### 6.5 화면에 보여 주기
@@ -242,8 +259,10 @@ imageView.scaleX = if (exercise.sided && doing == Side.LEFT) -1f else 1f
 ```kotlin
 routine.items.map { item ->
     val e = catalog.exercise(item.exerciseId)!!
-    Triple(e, e.variant(item.intensity), item.side)   // side: 한쪽 동작만 LEFT/RIGHT
+    val v = e.variant(item.intensity)
+    Step(e, v, item.side, item.reps ?: v.reps)        // side: 한쪽 동작만 LEFT/RIGHT, reps: 루틴 값 우선
 }
+// data class Step(val exercise: Exercise, val variant: Variant, val side: Side?, val reps: Int)
 ```
 
 ---
@@ -260,6 +279,8 @@ routine.items.map { item ->
 - `images`의 이름은 모두 실제 그림 파일이 있다(정적 1장, 동적 2장).
 - `NECK` 동작은 주 목표(`targets` 첫 번째)가 목·어깨·가슴·등 윗부분이다.
 - 루틴은 있는 동작만 가리키고, 한쪽 동작에만 `side`가 있으며, 루틴 카테고리에 속한 동작만 쓴다.
+- 루틴에 `posture`가 있으면 모든 항목의 변형을 그 자세로 할 수 있고, 루틴의 `reps`는 1 이상 변형의 `reps` 이하다.
+- 기본 루틴 3개(`neck_sitting`, `full_body_sitting`, `full_body_standing`)가 있다.
 
 ---
 
@@ -317,5 +338,5 @@ routine.items.map { item ->
 - **부위별 동작 수가 적은 부위**: 허벅지 앞 2개, 무릎 1개, 종아리·발목 1개. 허벅지 뒤 3개는 모두 카메라 '부분'이다. 이 부위를 꼭 넣는 루틴은 선택지가 적다.
 - **동적 동작 1회 시간**은 데이터에 없다(§6.4).
 - **부위 이름**은 데이터에 없다(§5.1의 표를 UI 문자열로 쓴다).
-- **루틴 2개는 예시**다. 루틴을 자동으로 짜거나 추천하는 로직은 아직 없다.
+- **루틴은 기본 루틴 3개만** 있다. 사용자에 맞춰 루틴을 짜거나 추천하는 로직은 아직 없다.
 - 데이터를 바꾸면 `StretchCatalogTest`가 규칙을 다시 확인한다. 그림은 `tools/stretch_figures/poses.py`를 고쳐 다시 만든다.

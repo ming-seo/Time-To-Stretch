@@ -86,9 +86,10 @@ class StretchCatalog(
             id = o.getString("id"),
             name = text(o.getJSONObject("name")),
             category = o.optStringOrNull("category")?.let(Category::valueOf),
+            posture = o.optStringOrNull("posture")?.let(Posture::valueOf),
             items = o.getJSONArray("items").objects().map {
                 RoutineItem(it.getString("exerciseId"), Intensity.valueOf(it.getString("intensity")),
-                    it.optStringOrNull("side")?.let(Side::valueOf))
+                    it.optStringOrNull("side")?.let(Side::valueOf), if (it.isNull("reps")) null else it.getInt("reps"))
             },
         )
 

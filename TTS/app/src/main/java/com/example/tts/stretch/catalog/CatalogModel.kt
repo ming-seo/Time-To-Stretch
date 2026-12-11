@@ -94,6 +94,14 @@ data class Exercise(
     fun variant(intensity: Intensity): Variant = variants.getValue(intensity)
 }
 
-data class RoutineItem(val exerciseId: String, val intensity: Intensity, val side: Side?)
+/** One step of a routine. [reps], when set, replaces the variant's reps for this routine (e.g. one hold instead of two). */
+data class RoutineItem(val exerciseId: String, val intensity: Intensity, val side: Side?, val reps: Int?)
 
-data class Routine(val id: String, val name: LocalizedText, val category: Category?, val items: List<RoutineItem>)
+/** [posture] is the posture the whole routine is done in (null when it does not matter). */
+data class Routine(
+    val id: String,
+    val name: LocalizedText,
+    val category: Category?,
+    val posture: Posture?,
+    val items: List<RoutineItem>,
+)

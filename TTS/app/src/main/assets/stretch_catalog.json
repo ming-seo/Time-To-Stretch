@@ -5423,87 +5423,161 @@
  ],
  "routines": [
   {
-   "id": "neck_break",
+   "id": "neck_sitting",
    "name": {
-    "ko": "목·어깨 쉬는 시간",
-    "en": "Neck and shoulder break"
+    "ko": "목 기본 스트레칭 (앉아서)",
+    "en": "Basic neck stretches (seated)"
    },
    "category": "NECK",
+   "posture": "SITTING",
    "items": [
     {
      "exerciseId": "c01",
      "intensity": "MEDIUM",
-     "side": null
+     "side": null,
+     "reps": 1
     },
     {
      "exerciseId": "c02",
      "intensity": "MEDIUM",
-     "side": "RIGHT"
+     "side": "RIGHT",
+     "reps": 1
     },
     {
      "exerciseId": "c02",
      "intensity": "MEDIUM",
-     "side": "LEFT"
+     "side": "LEFT",
+     "reps": 1
     },
     {
-     "exerciseId": "c07",
+     "exerciseId": "c06",
      "intensity": "MEDIUM",
-     "side": null
+     "side": null,
+     "reps": 5
     },
     {
-     "exerciseId": "c10",
+     "exerciseId": "c08",
      "intensity": "MEDIUM",
-     "side": null
+     "side": "RIGHT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c08",
+     "intensity": "MEDIUM",
+     "side": "LEFT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c14",
+     "intensity": "MEDIUM",
+     "side": null,
+     "reps": 1
     }
    ]
   },
   {
-   "id": "full_body_break",
+   "id": "full_body_sitting",
    "name": {
-    "ko": "전신 쉬는 시간",
-    "en": "Whole-body break"
+    "ko": "전신 기본 스트레칭 (앉아서)",
+    "en": "Basic whole-body stretches (seated)"
    },
    "category": "FULL_BODY",
+   "posture": "SITTING",
    "items": [
     {
      "exerciseId": "c14",
      "intensity": "MEDIUM",
-     "side": null
+     "side": null,
+     "reps": 1
     },
     {
      "exerciseId": "c21",
      "intensity": "MEDIUM",
-     "side": "RIGHT"
+     "side": "RIGHT",
+     "reps": 1
     },
     {
      "exerciseId": "c21",
      "intensity": "MEDIUM",
-     "side": "LEFT"
+     "side": "LEFT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c22",
+     "intensity": "MEDIUM",
+     "side": "RIGHT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c22",
+     "intensity": "MEDIUM",
+     "side": "LEFT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c30",
+     "intensity": "LOW",
+     "side": "RIGHT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c30",
+     "intensity": "LOW",
+     "side": "LEFT",
+     "reps": 1
+    }
+   ]
+  },
+  {
+   "id": "full_body_standing",
+   "name": {
+    "ko": "전신 기본 스트레칭 (서서)",
+    "en": "Basic whole-body stretches (standing)"
+   },
+   "category": "FULL_BODY",
+   "posture": "STANDING",
+   "items": [
+    {
+     "exerciseId": "c14",
+     "intensity": "MEDIUM",
+     "side": null,
+     "reps": 1
+    },
+    {
+     "exerciseId": "c21",
+     "intensity": "MEDIUM",
+     "side": "RIGHT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c21",
+     "intensity": "MEDIUM",
+     "side": "LEFT",
+     "reps": 1
     },
     {
      "exerciseId": "c24",
      "intensity": "MEDIUM",
-     "side": null
-    },
-    {
-     "exerciseId": "c31",
-     "intensity": "MEDIUM",
-     "side": "RIGHT"
-    },
-    {
-     "exerciseId": "c31",
-     "intensity": "MEDIUM",
-     "side": "LEFT"
+     "side": null,
+     "reps": 5
     },
     {
      "exerciseId": "c30",
      "intensity": "MEDIUM",
-     "side": "RIGHT"
+     "side": "RIGHT",
+     "reps": 1
     },
     {
      "exerciseId": "c30",
      "intensity": "MEDIUM",
-     "side": "LEFT"
+     "side": "LEFT",
+     "reps": 1
+    },
+    {
+     "exerciseId": "c37",
+     "intensity": "MEDIUM",
+     "side": null,
+     "reps": 5
     }
    ]
   }

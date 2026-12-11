@@ -5,6 +5,7 @@ import com.example.tts.stretch.catalog.Category
 import com.example.tts.stretch.catalog.ExerciseType
 import com.example.tts.stretch.catalog.Intensity
 import com.example.tts.stretch.catalog.IntensityAxis
+import com.example.tts.stretch.catalog.Posture
 import com.example.tts.stretch.catalog.Side
 import com.example.tts.stretch.catalog.SideRef
 import com.example.tts.stretch.catalog.StretchCatalog
@@ -151,6 +152,22 @@ class StretchCatalogTest {
             assertTrue("${r.id} ${item.exerciseId}", e != null)
             assertEquals("${r.id} ${item.exerciseId} side", e!!.sided, item.side != null)
             if (r.category != null) assertTrue("${r.id} ${e.id}", r.category in e.categories)
+            val v = e.variant(item.intensity)
+            if (r.posture != null) assertTrue("${r.id} ${e.id} posture", v.posture == Posture.BOTH || v.posture == r.posture)
+            item.reps?.let { assertTrue("${r.id} ${e.id} reps", it in 1..v.reps) }
+        }
+    }
+
+    @Test
+    fun basicRoutinesCoverEachAlertAndPosture() {
+        val basics = mapOf(
+            "neck_sitting" to (Category.NECK to Posture.SITTING),
+            "full_body_sitting" to (Category.FULL_BODY to Posture.SITTING),
+            "full_body_standing" to (Category.FULL_BODY to Posture.STANDING),
+        )
+        for ((id, want) in basics) {
+            val r = catalog.routines.single { it.id == id }
+            assertEquals(id, want, r.category to r.posture)
         }
     }
 }
