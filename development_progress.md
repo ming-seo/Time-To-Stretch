@@ -263,7 +263,7 @@ python tools/convert_watanabe_model.py extra_trees.onnx TTS/app/src/main/assets/
 - [ ] 순수 로직(`TiltCalculator`, `PostureWindowAggregator`, `NeckDebtCalculator`) 단위 테스트
 - [ ] P2: ArUco 마커 정답 파이프라인(Python), 데이터 수집, E1·E2
 - [ ] P3: 자체 모델 학습·평가(E4), 보정식 `g()`(E5), 숙임 단계 세분화(`BENT_MILD` / `BENT` / `BENT_SEVERE`)
-- [ ] P4: `feature/sedentary-detection`과 통합, `D = w_n·D_n + w_s·D_s`, 알림, E3·E6
+- [ ] P4: `feature/sedentary-detection`과 통합, `D_n`·`D_s` 각자 임계치로 알림(합산 `D` 는 쓰지 않기로 함), E3·E6
 - [ ] 누운 자세 임계값 조정: S9에서 자세별 로그(앉기 숙임/바름/가로 영상, 바로 누움, 기대어 누움, 옆으로 누움 좌·우 × 세로/가로, 엎드림) 수집 후 확정, `PRONE_LIKE` 추가 여부 결정
 - [ ] 미구현 설계 항목: 스트레칭 완료 시 `D_n` 감소, 모드 B 평활화(1초/3초 중앙값)
 - [ ] 모드 C: S9에서 캘리브레이션·추정 확인 → B/C 비교 실험, 얼굴 각도 검증 스윕(25/35/45 cm) → 결과 기록 (설계 문서 §11)

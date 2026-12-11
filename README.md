@@ -29,8 +29,8 @@ Holding one posture for a long time, especially looking down at a phone, makes t
 | Step | What it does |
 | --- | --- |
 | **Sensing** | Tracks inactivity (Activity Recognition, step count) and phone-use exposure (screen state, device tilt). Device tilt is a proxy, not a direct neck-angle measurement. |
-| **Estimation** | Maintains two scores, a neck-related debt `D_n` and a sedentary debt `D_s`, combined as `D = w_n × D_n + w_s × D_s`. |
-| **Intervention** | Prompts when `D` exceeds a calibrated threshold, deferring during movement, calls or class hours, with a cooldown. The dominant score selects neck/shoulder stretches or walking/lower-body movements. |
+| **Estimation** | Maintains two separate scores, a neck-related debt `D_n` and a sedentary debt `D_s`, each judged against its own threshold. |
+| **Intervention** | Prompts neck/shoulder stretches when `D_n` exceeds its threshold and walking/lower-body movements when `D_s` exceeds its own, each with its own cooldown, deferring during movement, calls or class hours. |
 | **Verification** | Camera mode (CameraX + ML Kit pose landmarks), camera-free walking (steps + motion), or manual confirmation stored as self-reported. |
 | **User feedback** | Difficulty (easy / manageable / difficult) and helpfulness (helpful / neutral / not helpful). |
 | **Adaptive recommendation** | Rule-based ranking from completion and feedback in the MVP; ML is explored only after enough reliable data. |
