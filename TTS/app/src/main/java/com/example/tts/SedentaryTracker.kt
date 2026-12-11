@@ -10,8 +10,8 @@ import java.util.Locale
 import kotlin.math.max
 
 /**
- * Sedentary debt D_s, mirroring NeckDebtCalculator's D_n so the two can be combined as
- * D = w_n * D_n + w_s * D_s: accrues at [STILL_RATE_PER_MINUTE] while the device is
+ * Sedentary debt D_s, mirroring NeckDebtCalculator's D_n but judged against its own threshold
+ * (Stretch.THRESHOLD_S): accrues at [STILL_RATE_PER_MINUTE] while the device is
  * continuously STILL, decays at [MOVING_RATE_PER_MINUTE] while WALKING/RUNNING, floored at 0.
  *
  * There is no periodic tick; debt is evaluated lazily from the last committed
@@ -127,7 +127,7 @@ class SedentaryTracker(context: Context) {
         private const val MAX_LOG_LINES = 20
         private val TIME_FORMAT = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
 
-        // Placeholder rates; to be calibrated against real usage once both debts feed one notification.
+        // Placeholder rates (no direct source found); to be calibrated against real usage.
         private const val STILL_RATE_PER_MINUTE = 1.0
         private const val MOVING_RATE_PER_MINUTE = 2.0
     }
