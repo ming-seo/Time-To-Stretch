@@ -1,0 +1,6515 @@
+{
+ "version": 1,
+ "doc": "docs/design/stretch-catalog.md",
+ "sources": {
+  "K1": {
+   "org": {
+    "ko": "안전보건공단",
+    "en": "KOSHA"
+   },
+   "code": "2012-교육미디어-769",
+   "title": {
+    "ko": "(사무직 근로자) 휴식시간에 할 수 있는 스트레칭",
+    "en": "Stretches office workers can do on a break"
+   },
+   "license": "KOGL-2"
+  },
+  "K2": {
+   "org": {
+    "ko": "안전보건공단",
+    "en": "KOSHA"
+   },
+   "code": "2012-교육미디어-945",
+   "title": {
+    "ko": "[직업건강] 일터에서의 스트레칭",
+    "en": "[Occupational health] Stretching at work"
+   },
+   "license": "KOGL-2"
+  },
+  "K3": {
+   "org": {
+    "ko": "안전보건공단",
+    "en": "KOSHA"
+   },
+   "code": "2026-교육총괄실-906",
+   "title": {
+    "ko": "작업 전 5분 스트레칭 포스터",
+    "en": "5-minute pre-work stretching poster"
+   },
+   "license": "KOGL-4"
+  },
+  "N": {
+   "org": {
+    "ko": "국민체육진흥공단 국민체력100",
+    "en": "KSPO National Fitness 100"
+   },
+   "code": null,
+   "title": {
+    "ko": "운동처방 동영상(유연성)",
+    "en": "Exercise prescription videos (flexibility)"
+   },
+   "license": "site policy"
+  }
+ },
+ "generalCautions": [
+  {
+   "text": {
+    "ko": "반동 없이 천천히 움직이고, 통증이 느껴질 정도까지 하지 않는다.",
+    "en": "Move slowly without bouncing, and never to the point of pain."
+   },
+   "sources": [
+    "K2"
+   ]
+  },
+  {
+   "text": {
+    "ko": "호흡을 참지 않고 편하게 쉰다.",
+    "en": "Do not hold your breath; breathe comfortably."
+   },
+   "sources": [
+    "K2",
+    "K3"
+   ]
+  },
+  {
+   "text": {
+    "ko": "최근 다쳤거나 수술한 경우 먼저 의사와 상의한다.",
+    "en": "If you were recently injured or had surgery, consult a doctor first."
+   },
+   "sources": [
+    "K2"
+   ]
+  }
+ ],
+ "coverageExceptions": {
+  "FRONT_THIGH": "출처의 앉기·서기 동작이 2개뿐(§7)",
+  "KNEE": "늘이는 부위가 아님(§6.3)"
+ },
+ "exercises": [
+  {
+   "id": "c01",
+   "name": {
+    "ko": "목 앞으로 숙이기",
+    "en": "Neck forward bend"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "NECK",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K1",
+     "item": "②"
+    },
+    {
+     "source": "K3",
+     "item": "목2"
+    },
+    {
+     "source": "N",
+     "item": "목(의자)",
+     "video": "ol2kvAp7TRc",
+     "time": "0:27~0:38"
+    },
+    {
+     "source": "N",
+     "item": "성인 목",
+     "video": "d1tYcRykLPk",
+     "time": "0:06~0:11"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손 없이 고개만 천천히 숙여 목 뒤가 살짝 당길 때까지",
+      "en": "Lower the head slowly without hands until the back of the neck feels a light pull"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c01_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "②"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "깍지 낀 손을 뒤통수에 대고 아래로 지그시 당김",
+      "en": "Clasp hands on the back of the head and gently pull down"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c01_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "목2"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "ol2kvAp7TRc",
+       "time": "0:27~0:38"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "중과 같은 자세로 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c01_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c02",
+   "name": {
+    "ko": "목 옆으로 당기기",
+    "en": "Neck side pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "머리를 기울이는 쪽, 당기는 손",
+    "en": "the side the head tilts to; the pulling hand"
+   },
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "NECK",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "목1"
+    },
+    {
+     "source": "N",
+     "item": "성인 목",
+     "video": "d1tYcRykLPk",
+     "time": "0:21~0:35"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손 없이 귀를 어깨 쪽으로 기울임",
+      "en": "Tilt the ear toward the shoulder without hands"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c02_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "하는 쪽 손을 머리 위에 얹고 옆으로 지그시 당김",
+      "en": "Rest the working-side hand on the head and gently pull sideways"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c02_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "목1"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "d1tYcRykLPk",
+       "time": "0:21~0:35"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c02_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c03",
+   "name": {
+    "ko": "목 대각선 앞으로 당기기",
+    "en": "Neck diagonal forward pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "시선이 향하는 쪽, 당기는 손",
+    "en": "the side the eyes face; the pulling hand"
+   },
+   "categories": [
+    "NECK"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    }
+   },
+   "targets": [
+    "NECK",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "N",
+     "item": "성인 목(해설: 옆 → 대각선 → 앞 순서)",
+     "video": "d1tYcRykLPk",
+     "time": "0:41~0:46"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손 없이 코를 하는 쪽 겨드랑이 방향으로 숙임",
+      "en": "Without hands, lower the nose toward the working-side armpit"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c03_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "하는 쪽 손으로 뒤통수를 대각선 앞으로 지그시 당김",
+      "en": "With the working-side hand, gently pull the back of the head diagonally forward"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c03_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "d1tYcRykLPk",
+       "time": "0:41~0:46"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c03_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c04",
+   "name": {
+    "ko": "목 뒤로 젖히기",
+    "en": "Neck backward tilt with thumbs under the chin"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    }
+   },
+   "targets": [
+    "NECK",
+    "CHEST"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "목3"
+    },
+    {
+     "source": "N",
+     "item": "성인 목(젖힐 때 손으로 받치라는 주의)"
+    }
+   ],
+   "cautions": [
+    {
+     "text": {
+      "ko": "목을 뒤로 젖힐 때는 반드시 손으로 받친다.",
+      "en": "Always support the head with your hands when tilting the neck back."
+     },
+     "sources": [
+      "N"
+     ]
+    }
+   ],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "엄지를 턱 밑에 대고 시선이 천장과 벽 사이를 볼 만큼만",
+      "en": "Thumbs under the chin; look only up to where the ceiling meets the wall"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c04_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "엄지로 턱을 받쳐 위로 밀어 올림",
+      "en": "Support the chin with the thumbs and push it upward"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c04_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "목3"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c04_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c05",
+   "name": {
+    "ko": "목 천천히 돌리기",
+    "en": "Slow neck circles"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "NECK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "PER_DIRECTION",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "목4"
+    },
+    {
+     "source": "N",
+     "item": "몸 돌림 스트레칭(제목은 \"몸 돌림\"이지만 허리에 손 얹고 목을 돌리는 영상)",
+     "video": "kHVcsIjUSmg",
+     "time": "0:32~0:46"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "앞쪽 반원만(왼쪽 ↔ 오른쪽)",
+      "en": "Front half circle only (left to right and back)"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c05_low_1",
+      "stretch_c05_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "원을 천천히 그리며 돌림",
+      "en": "Draw slow circles with the head"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c05_medium_1",
+      "stretch_c05_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "목4"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "kHVcsIjUSmg",
+       "time": "0:32~0:46"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "원을 크게",
+      "en": "Draw large circles"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c05_high_1",
+      "stretch_c05_high_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c06",
+   "name": {
+    "ko": "어깨 올렸다 내리기",
+    "en": "Shoulder shrugs"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SHOULDER",
+    "NECK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K1",
+     "item": "⑤"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "작게 올렸다 내림",
+      "en": "Raise and lower the shoulders slightly"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c06_low_1",
+      "stretch_c06_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "어깨를 귀 쪽으로 올렸다 내림",
+      "en": "Raise the shoulders toward the ears and lower them"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c06_medium_1",
+      "stretch_c06_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "⑤"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "끝까지 올려 잠깐 멈췄다 내림",
+      "en": "Raise fully, pause briefly, then lower"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c06_high_1",
+      "stretch_c06_high_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c07",
+   "name": {
+    "ko": "어깨에 손 얹고 팔꿈치로 원 그리기",
+    "en": "Elbow circles with hands on shoulders"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SHOULDER",
+    "CHEST",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "PER_DIRECTION",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "어깨1"
+    },
+    {
+     "source": "N",
+     "item": "팔꿈치 맞닿아 원그리기(의자)",
+     "video": "6ws5Ze7ootE",
+     "time": "0:24~0:53"
+    },
+    {
+     "source": "N",
+     "item": "어깨 양 옆으로 돌리기",
+     "video": "ABZyRvGniwc"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "작은 원",
+      "en": "Small circles"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c07_low_1",
+      "stretch_c07_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "원을 그리며 돌림",
+      "en": "Draw circles with the elbows"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c07_medium_1",
+      "stretch_c07_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "어깨1"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔꿈치를 앞에서 맞닿게 하며 크게",
+      "en": "Large circles, bringing the elbows together in front"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c07_high_1",
+      "stretch_c07_high_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "6ws5Ze7ootE",
+       "time": "0:24~0:53"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c08",
+   "name": {
+    "ko": "팔 가슴 앞으로 당기기",
+    "en": "Cross-body arm pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "늘이는 팔",
+    "en": "the arm being stretched"
+   },
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SHOULDER",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "어깨2"
+    },
+    {
+     "source": "K2",
+     "item": "p.3 어깨 스트레칭"
+    },
+    {
+     "source": "K2",
+     "item": "p.4 ③"
+    },
+    {
+     "source": "N",
+     "item": "성인 등/어깨 뒤",
+     "video": "tmZ87GjdId4",
+     "time": "0:06~0:20"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "하는 쪽 팔을 가슴 앞으로 가로질러 놓고 반대 손은 팔꿈치에 대기만",
+      "en": "Lay the working arm across the chest; the other hand only rests on the elbow"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c08_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "반대 팔로 하는 쪽 팔을 몸쪽으로 당김",
+      "en": "Pull the working arm toward the body with the other arm"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c08_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "어깨2"
+      },
+      {
+       "source": "K2",
+       "item": "p.3"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "tmZ87GjdId4",
+       "time": "0:06~0:20"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "당기면서 몸통을 반대쪽으로 살짝 돌림",
+      "en": "Pull while turning the trunk slightly the other way"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c08_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ③"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c09",
+   "name": {
+    "ko": "팔 머리 뒤로 접어 팔꿈치 당기기",
+    "en": "Overhead elbow pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "늘이는 팔",
+    "en": "the arm being stretched"
+   },
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SHOULDER",
+    "ELBOW_ARM",
+    "SIDE_TRUNK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "어깨3"
+    },
+    {
+     "source": "K1",
+     "item": "⑦"
+    },
+    {
+     "source": "K2",
+     "item": "p.4 ②"
+    },
+    {
+     "source": "N",
+     "item": "등/어깨 뒤(의자)",
+     "video": "R4oPhjIJoLw",
+     "time": "0:37~1:07"
+    },
+    {
+     "source": "N",
+     "item": "성인",
+     "video": "tmZ87GjdId4",
+     "time": "0:06~0:20"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "하는 쪽 팔을 머리 뒤로 접기만(손으로 당기지 않음)",
+      "en": "Fold the working arm behind the head without pulling"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c09_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "반대 손으로 하는 쪽 팔꿈치를 잡아 당김",
+      "en": "Hold the working elbow with the other hand and pull"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c09_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "어깨3"
+      },
+      {
+       "source": "K1",
+       "item": "⑦"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "R4oPhjIJoLw",
+       "time": "0:37~1:07"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "아래쪽 대각선으로 당겨 옆구리까지",
+      "en": "Pull diagonally downward, into the side of the trunk"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c09_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ②"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c10",
+   "name": {
+    "ko": "등 뒤로 손 맞잡고 가슴 펴기",
+    "en": "Hands clasped behind, chest opener"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CHEST",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "어깨4"
+    },
+    {
+     "source": "K2",
+     "item": "p.3 가슴·어깨"
+    },
+    {
+     "source": "K2",
+     "item": "p.4 ⑤"
+    },
+    {
+     "source": "N",
+     "item": "성인 가슴/어깨 앞",
+     "video": "cbV7XSVBM2w",
+     "time": "0:16~0:29"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "등 뒤로 손을 맞잡고 가슴만 폄",
+      "en": "Clasp hands behind the back and open the chest"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c10_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ⑤"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "맞잡은 팔을 뒤로 들어 올림",
+      "en": "Lift the clasped arms backward"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c10_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "cbV7XSVBM2w",
+       "time": "0:16~0:29"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔을 들고 고개까지 젖힘",
+      "en": "Lift the arms and tilt the head back too"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c10_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "어깨4"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c11",
+   "name": {
+    "ko": "팔 직각으로 들고 뒤로 당기기",
+    "en": "Arms at right angles, pull back"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    }
+   },
+   "targets": [
+    "CHEST",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K1",
+     "item": "⑥"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "팔을 옆으로 들고 뒤로 조금",
+      "en": "Arms raised to the sides, pull back a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c11_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "날개뼈를 모으며 뒤로 당김",
+      "en": "Pull back, squeezing the shoulder blades"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c11_medium_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "HIGH": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "뒤쪽으로 최대한 당김",
+      "en": "Pull back as far as possible"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c11_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "⑥ (\"최대한\")"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c12",
+   "name": {
+    "ko": "머리 뒤 깍지 끼고 상체 뒤로 젖히기",
+    "en": "Hands behind head, lean back"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CHEST",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "N",
+     "item": "가슴(의자)",
+     "video": "_tiMBPQ4YpM",
+     "time": "0:28~0:50"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "머리 뒤 깍지, 팔꿈치만 벌려 가슴을 엶",
+      "en": "Hands clasped behind the head, only open the elbows to open the chest"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c12_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "등받이 쪽으로 상체를 뒤로 젖혀 목과 가슴을 늘임",
+      "en": "Lean the upper body back toward the backrest to stretch the neck and chest"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c12_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "_tiMBPQ4YpM",
+       "time": "0:28~0:50"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c12_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c13",
+   "name": {
+    "ko": "깍지 끼고 팔 앞으로 밀며 등 둥글게",
+    "en": "Clasped arms push forward, round the upper back"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "UPPER_BACK",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.4 ④"
+    },
+    {
+     "source": "K2",
+     "item": "p.3 등 스트레칭"
+    },
+    {
+     "source": "K3",
+     "item": "허리2"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "깍지 끼고 팔만 앞으로 뻗음",
+      "en": "Clasp hands and only reach the arms forward"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c13_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "어깨를 밀어내듯 뻗고 머리를 조금 숙임",
+      "en": "Push forward as if pushing the shoulders out, head slightly down"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c13_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ④"
+      },
+      {
+       "source": "K3",
+       "item": "허리2"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "더 멀리 밀며 머리를 숙여 등을 끝까지 둥글게",
+      "en": "Push farther and lower the head to round the back fully"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c13_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 등 스트레칭"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c14",
+   "name": {
+    "ko": "깍지 끼고 두 팔 위로 뻗기",
+    "en": "Clasped hands overhead reach"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SHOULDER",
+    "SIDE_TRUNK",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 전신 스트레칭"
+    },
+    {
+     "source": "K2",
+     "item": "p.4 ①"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "깍지 끼고 머리 위로(팔꿈치가 조금 굽어도 됨)",
+      "en": "Clasp hands over the head (elbows may bend a little)"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c14_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔을 쭉 펴서 위로 뻗음",
+      "en": "Straighten the arms and reach up"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c14_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 전신 스트레칭"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손바닥을 위로 뒤집어 끝까지 뻗음",
+      "en": "Turn the palms up and reach to the end"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "BOTH"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c14_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ①"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c15",
+   "name": {
+    "ko": "양팔 벌리고 하늘 보며 가슴 내밀기",
+    "en": "Arms open, look up, chest out"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CHEST",
+    "LOWER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 허리·등 스트레칭"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "팔 벌리고 가슴만 내밈(시선 정면)",
+      "en": "Open the arms and push the chest out (eyes forward)"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c15_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "하늘을 보며 가슴을 내밂",
+      "en": "Look up and push the chest out"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c15_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 허리·등"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중에서 상체를 조금 더 뒤로",
+      "en": "As medium, leaning the upper body back a little more"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c15_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c16",
+   "name": {
+    "ko": "손등 허리에 대고 팔꿈치 앞으로 당기기",
+    "en": "Hand on waist, pull the elbow forward"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "허리에 댄 팔",
+    "en": "the arm on the waist"
+   },
+   "categories": [
+    "NECK",
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "NECK": {
+     "ko": "주 목표 부위가 목·어깨·가슴·등 윗부분이라 D_n(목 부하) 동작에 넣는다.",
+     "en": "Its main target is the neck, shoulders, chest or upper back, so it counts as a D_n (neck load) exercise."
+    },
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 어깨·손목 스트레칭"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손등을 허리에 대기만",
+      "en": "Only place the back of the hand on the waist"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c16_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "반대 손으로 하는 쪽 팔꿈치를 잡아 안쪽으로 당김",
+      "en": "Hold the working elbow with the other hand and pull it inward"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c16_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 어깨·손목"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c16_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c17",
+   "name": {
+    "ko": "손바닥 펴고 손가락 몸쪽으로 젖혀 당기기",
+    "en": "Wrist flexor stretch"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "늘이는 손",
+    "en": "the hand being stretched"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "WRIST_HAND",
+    "ELBOW_ARM"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "손목4"
+    },
+    {
+     "source": "N",
+     "item": "성인 아래팔(손바닥 위/아래 두 방향)",
+     "video": "fU0N9YdBFxI",
+     "time": "0:12~0:33"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "하는 쪽 팔을 앞으로 뻗고 손바닥만 세움(당기지 않음)",
+      "en": "Reach the working arm forward and only raise the palm (no pulling)"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c17_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "반대 손으로 손가락을 몸쪽으로 당김",
+      "en": "Pull the fingers toward the body with the other hand"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c17_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "손목4"
+      },
+      {
+       "source": "N",
+       "item": null,
+       "video": "fU0N9YdBFxI",
+       "time": "0:12~0:33"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔꿈치를 완전히 펴고 끝까지 당김(손바닥 위·아래 두 방향)",
+      "en": "Straighten the elbow fully and pull to the end (palm up and palm down)"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c17_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "fU0N9YdBFxI",
+       "time": "0:12~0:33"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c18",
+   "name": {
+    "ko": "손 깍지 끼고 손목 돌리기",
+    "en": "Clasped-hand wrist circles"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "WRIST_HAND"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "PER_DIRECTION",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "손목1"
+    },
+    {
+     "source": "K1",
+     "item": "③(팔 뻗고 손 돌리기)"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "작은 원",
+      "en": "Small circles"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c18_low_1",
+      "stretch_c18_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손과 손목을 돌림",
+      "en": "Circle the hands and wrists"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c18_medium_1",
+      "stretch_c18_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "손목1"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔을 앞으로 쭉 편 채 크게",
+      "en": "Large circles with the arms reaching forward"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c18_high_1",
+      "stretch_c18_high_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "③"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c19",
+   "name": {
+    "ko": "손등 맞대고 누르기",
+    "en": "Backs of the hands press"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "WRIST_HAND",
+    "ELBOW_ARM"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "손목2"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손등만 맞댐(팔꿈치는 낮게)",
+      "en": "Only put the backs of the hands together (elbows low)"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c19_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔꿈치를 같은 높이로 들고 누름",
+      "en": "Raise the elbows to the same height and press"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c19_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "손목2"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c19_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c20",
+   "name": {
+    "ko": "손가락 쫙 폈다 구부리기",
+    "en": "Finger spread and curl"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "WRIST_HAND"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "손목3"
+    },
+    {
+     "source": "K1",
+     "item": "④"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "가볍게 폈다 구부림",
+      "en": "Open and curl the fingers lightly"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c20_low_1",
+      "stretch_c20_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "다섯 손가락을 쫙 폈다 구부림",
+      "en": "Spread all five fingers wide, then curl"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c20_medium_1",
+      "stretch_c20_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "손목3"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "팔을 옆으로 편 채 폈다 구부림·흔듦",
+      "en": "Spread and curl or shake with the arms out to the sides"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c20_high_1",
+      "stretch_c20_high_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "④"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c21",
+   "name": {
+    "ko": "팔 위로 뻗고 옆으로 굽히기",
+    "en": "Overhead side bend"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "늘어나는 옆구리, 든 팔",
+    "en": "the side being stretched; the raised arm"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "SIDE_TRUNK",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "허리1"
+    },
+    {
+     "source": "K2",
+     "item": "p.3 옆구리 스트레칭"
+    },
+    {
+     "source": "N",
+     "item": "옆구리(의자)",
+     "video": "YncA0tqI5VA",
+     "time": "0:28~0:44"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "반대 손으로 의자를 짚고 하는 쪽 팔만 들어 옆으로 굽힘",
+      "en": "Hold the chair with the other hand, raise only the working arm and bend sideways"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c21_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "YncA0tqI5VA",
+       "time": "0:28~0:44"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "깍지 낀 두 팔을 위로 올려 옆으로 굽힘",
+      "en": "Raise both clasped arms and bend sideways"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c21_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "허리1"
+      },
+      {
+       "source": "K2",
+       "item": "p.3 옆구리"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c21_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c22",
+   "name": {
+    "ko": "몸통 비틀기",
+    "en": "Trunk twist"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "돌아가는 쪽",
+    "en": "the side you turn toward"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "SIDE_TRUNK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "허리3"
+    },
+    {
+     "source": "K2",
+     "item": "p.3 허리 스트레칭(작업 중)"
+    },
+    {
+     "source": "N",
+     "item": "몸통 비틀기(의자)",
+     "video": "rsRM5ivIHCw",
+     "time": "0:30~0:58"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "손을 허리에 두고 상체만 조금 돌림",
+      "en": "Hands on the waist, turn the upper body a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c22_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "양손을 앞뒤로 두고 허리를 비틂",
+      "en": "One hand in front and one behind, twist the waist"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c22_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "허리3"
+      },
+      {
+       "source": "K2",
+       "item": "p.3 허리(작업 중)"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "BOTH",
+     "rom": {
+      "ko": "한 손으로 의자를 짚고 시선까지 뒤로 돌림",
+      "en": "Hold the chair with one hand and turn until the eyes look back"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "WORKING"
+      },
+      {
+       "region": "SIDE_TRUNK",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c22_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "rsRM5ivIHCw",
+       "time": "0:30~0:58"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c23",
+   "name": {
+    "ko": "허리 손으로 받치고 뒤로 젖히기",
+    "en": "Hands on the lower back, lean back"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "CHEST"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 허리 스트레칭(작업 전)"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손으로 허리를 받치고 가슴만 살짝 듦",
+      "en": "Support the lower back with the hands and only lift the chest a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c23_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "상체를 천천히 뒤로 젖힘",
+      "en": "Lean the upper body back slowly"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c23_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 허리(작업 전)"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "CHEST",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c23_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c24",
+   "name": {
+    "ko": "무릎 살짝 굽히고 허리 원 그리기",
+    "en": "Hip circles"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "HIP_GLUTE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "PER_DIRECTION",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "허리4"
+    },
+    {
+     "source": "K2",
+     "item": "p.3 허리 돌려주기"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "작은 원",
+      "en": "Small circles"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "KNEE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c24_low_1",
+      "stretch_c24_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리를 살짝 굽힌 채 허리를 돌림",
+      "en": "Knees slightly bent, circle the hips"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "KNEE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c24_medium_1",
+      "stretch_c24_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "허리4"
+      },
+      {
+       "source": "K2",
+       "item": "p.3 허리 돌려주기"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "크게",
+      "en": "Large circles"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "KNEE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c24_high_1",
+      "stretch_c24_high_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c25",
+   "name": {
+    "ko": "의자에 앉아 상체 숙이기",
+    "en": "Seated forward bend"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "UPPER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "N",
+     "item": "몸 앞으로 굽히기(의자)",
+     "video": "wx2v-DU9kr8",
+     "time": "0:40~0:52"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "손을 무릎에 두고 반쯤 숙임",
+      "en": "Hands on the knees, bend halfway"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c25_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "상체를 허벅지 가까이까지 천천히 내림",
+      "en": "Lower the upper body slowly close to the thighs"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c25_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "wx2v-DU9kr8",
+       "time": "0:40~0:52"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "손이 바닥을 향하게 끝까지",
+      "en": "Bend fully, hands toward the floor"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "UPPER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "NECK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c25_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c26",
+   "name": {
+    "ko": "의자 짚고 상체 숙이기",
+    "en": "Forward bend with hands on a chair"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "LOWER_BACK",
+    "BACK_THIGH",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.4 ⑥"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자 등받이(높은 곳)를 짚고 숙임",
+      "en": "Hold the chair backrest (higher) and bend"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c26_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리를 넓게 벌리고 의자를 짚고 숙임(등은 조금 젖히듯)",
+      "en": "Feet wide, hands on the chair, bend with the back slightly arched"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c26_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ⑥"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c26_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c27",
+   "name": {
+    "ko": "한 발 앞에 두고 허리 숙이기",
+    "en": "One foot forward, hip hinge"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "앞에 둔 다리",
+    "en": "the front leg"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "BACK_THIGH",
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "다리1"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손을 허벅지에 두고 조금 숙임",
+      "en": "Hands on the thigh, bend a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c27_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "무릎을 잡고 허리를 숙임",
+      "en": "Hold the knee and bend at the waist"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c27_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "다리1"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손을 발끝 쪽으로 내림",
+      "en": "Lower the hands toward the toes"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c27_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c28",
+   "name": {
+    "ko": "다리 교차하고 상체 숙이기",
+    "en": "Crossed-leg forward bend"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "뒤쪽, 늘어나는 다리",
+    "en": "the back leg being stretched"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "BACK_THIGH",
+    "LOWER_BACK"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.4 ⑦"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손이 무릎에 닿을 만큼",
+      "en": "Until the hands reach the knees"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c28_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손이 정강이에 닿을 만큼",
+      "en": "Until the hands reach the shins"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c28_medium_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "손이 바닥에 닿을 때까지",
+      "en": "Until the hands touch the floor"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c28_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ⑦"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c29",
+   "name": {
+    "ko": "등 뒤 깍지 끼고 허리 숙이기",
+    "en": "Hands clasped behind, forward bend"
+   },
+   "type": "STATIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "BACK_THIGH",
+    "LOWER_BACK",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.4 ⑧"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "반쯤 숙임",
+      "en": "Bend halfway"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c29_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리 뒤가 당길 때까지 숙임",
+      "en": "Bend until the back of the legs feels a pull"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c29_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ⑧"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "숙인 채 깍지 낀 팔을 머리 쪽으로 더 넘김",
+      "en": "While bent, lift the clasped arms further toward the head"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "BACK_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "BOTH"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c29_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c30",
+   "name": {
+    "ko": "무릎 가슴 쪽으로 당기기",
+    "en": "Knee to chest"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "당기는 다리",
+    "en": "the leg being pulled"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "HIP_GLUTE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "다리2(서서)"
+    },
+    {
+     "source": "N",
+     "item": "엉덩이(의자)(앉아서 발을 의자에 올리고)",
+     "video": "kpSbL_iyUBs",
+     "time": "0:24~0:40"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "하는 쪽 발을 의자 위로 올리고 양손으로 무릎을 당김",
+      "en": "Seated: put the working foot up on the seat and pull the knee with both hands"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c30_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "kpSbL_iyUBs",
+       "time": "0:24~0:40"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "무릎을 두 손으로 잡고 몸쪽으로 당김",
+      "en": "Standing: hold the knee with both hands and pull it toward the body"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c30_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "다리2"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Standing: same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c30_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c31",
+   "name": {
+    "ko": "발등 잡아 엉덩이 쪽으로 당기기",
+    "en": "Standing front-thigh pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "당기는 다리",
+    "en": "the leg being pulled"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "FRONT_THIGH"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "다리3(팔 앞으로 뻗어 균형)"
+    },
+    {
+     "source": "N",
+     "item": "대퇴사두근(의자)(의자 잡고)",
+     "video": "VeZl905pjww",
+     "time": "0:32~0:47"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자를 잡고 발목을 잡아 조금 당김",
+      "en": "Hold a chair, grab the ankle and pull a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "FRONT_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c31_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자를 잡고 발을 엉덩이 쪽으로 당김",
+      "en": "Hold a chair and pull the foot toward the buttock"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "FRONT_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c31_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "VeZl905pjww",
+       "time": "0:32~0:47"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자 없이 반대 팔을 앞으로 뻗어 균형을 잡고 당김",
+      "en": "Without a chair, reach the other arm forward for balance and pull"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "FRONT_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c31_high_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "다리3"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "c32",
+   "name": {
+    "ko": "벽 짚고 다리 뒤로 빼 종아리 늘리기",
+    "en": "Wall calf stretch"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "뒤로 뺀 다리",
+    "en": "the leg stepped back"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K3",
+     "item": "다리4"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "하는 쪽 다리를 조금만 뒤로",
+      "en": "Step the working leg back only a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c32_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리를 뒤로 보내 종아리를 늘림",
+      "en": "Step the leg back to stretch the calf"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c32_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K3",
+       "item": "다리4"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "더 멀리, 뒤꿈치는 바닥에 붙인 채",
+      "en": "Step farther back, keeping the heel on the floor"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c32_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c33",
+   "name": {
+    "ko": "뒤꿈치 바닥에 대고 발끝 들기",
+    "en": "Heel down, toes up"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "발끝을 든 다리",
+    "en": "the leg with toes up"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE",
+    "BACK_THIGH"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 종아리 스트레칭"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "발끝만 조금 듦",
+      "en": "Lift only the toes a little"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c33_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "반대 무릎을 굽히며 발끝을 위로",
+      "en": "Bend the other knee and lift the toes"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c33_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 종아리"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "상체를 조금 앞으로 숙여 끝까지",
+      "en": "Lean the upper body forward a little, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "BACK_THIGH",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c33_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c34",
+   "name": {
+    "ko": "앉아서 발끝 몸쪽으로 당기기",
+    "en": "Seated toes-toward-body pull"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "당기는 다리",
+    "en": "the leg being pulled"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K1",
+     "item": "⑧(한 발씩 번갈아)"
+    },
+    {
+     "source": "N",
+     "item": "비복근(의자)(다리 들어 양발 동시)",
+     "video": "bWmGuFHik6A",
+     "time": "0:33~0:51"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "발을 바닥에 둔 채 발끝을 몸쪽으로",
+      "en": "Foot on the floor, pull the toes toward the body"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      }
+     ],
+     "images": [
+      "stretch_c34_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K1",
+       "item": "⑧"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "의자를 잡고 다리를 펴서 든 채 발끝을 당김",
+      "en": "Hold the chair, raise the straight leg and pull the toes"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c34_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "bWmGuFHik6A",
+       "time": "0:33~0:51"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c34_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c35",
+   "name": {
+    "ko": "발등 바닥에 대고 눌러 늘리기",
+    "en": "Top-of-foot press"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "뒤로 뺀 발",
+    "en": "the foot stepped back"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "CALF_ANKLE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "N",
+     "item": "발가락 폄근(의자)",
+     "video": "YRrAjY5OybY",
+     "time": "0:27~0:40"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "의자를 잡고 발등을 바닥에 가볍게 댐",
+      "en": "Hold a chair and lightly put the top of the foot on the floor"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c35_low_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "발목을 천천히 눌러 늘림",
+      "en": "Press the ankle slowly to stretch"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c35_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "YRrAjY5OybY",
+       "time": "0:27~0:40"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중과 같이 끝 범위까지",
+      "en": "Same as medium, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c35_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c36",
+   "name": {
+    "ko": "다리 넓게 벌리고 어깨 밀어 넣으며 비틀기",
+    "en": "Wide stance shoulder-in twist"
+   },
+   "type": "STATIC",
+   "sided": true,
+   "workingSide": {
+    "ko": "밀어 넣는 어깨 쪽",
+    "en": "the shoulder pushed in"
+   },
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "HIP_GLUTE",
+    "LOWER_BACK",
+    "SHOULDER"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "HOLD"
+   ],
+   "intensityAxesNote": {
+    "ko": "정적 동작이라 가동범위와 유지 시간으로 단계를 나눈다.",
+    "en": "Static: levels differ by range of motion and hold time."
+   },
+   "repsUnit": "PER_SIDE",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.3 어깨·허벅지 스트레칭(서서)"
+    },
+    {
+     "source": "N",
+     "item": "내전근(의자)(앉아서)",
+     "video": "kqDHbTQdAnI",
+     "time": "0:38~0:50"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "SITTING",
+     "rom": {
+      "ko": "다리를 넓게 벌리고 상체를 비틀어 하는 쪽 어깨를 아래로",
+      "en": "Seated: legs wide, twist and lower the working shoulder"
+     },
+     "holdSec": 10,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c36_low_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "N",
+       "item": null,
+       "video": "kqDHbTQdAnI",
+       "time": "0:38~0:50"
+      }
+     ]
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "다리를 넓게 벌리고 손을 무릎에 대고 허리를 비틂",
+      "en": "Standing: legs wide, hands on the knees, twist the waist"
+     },
+     "holdSec": 15,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c36_medium_1"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.3 어깨·허벅지"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "중에서 더 낮게 앉으며 끝 범위까지",
+      "en": "Standing: as medium, sitting lower, to the end of the range"
+     },
+     "holdSec": 20,
+     "reps": 2,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "HIP_GLUTE",
+       "side": "WORKING"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "WORKING"
+      },
+      {
+       "region": "ELBOW_ARM",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "WORKING"
+      },
+      {
+       "region": "WRIST_HAND",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "KNEE",
+       "side": "WORKING"
+      },
+      {
+       "region": "KNEE",
+       "side": "OPPOSITE"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "WORKING"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "OPPOSITE"
+      }
+     ],
+     "images": [
+      "stretch_c36_high_1"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  },
+  {
+   "id": "c37",
+   "name": {
+    "ko": "팔 앞으로 뻗고 무릎 굽혔다 펴기",
+    "en": "Arms-forward knee bends"
+   },
+   "type": "DYNAMIC",
+   "sided": false,
+   "workingSide": null,
+   "categories": [
+    "FULL_BODY"
+   ],
+   "categoryNotes": {
+    "FULL_BODY": {
+     "ko": "D_s(움직이지 않아 쌓이는 부하)를 푸는 전신 루틴에 알맞다.",
+     "en": "Suitable for a whole-body routine against D_s (load from not moving)."
+    }
+   },
+   "targets": [
+    "KNEE",
+    "FRONT_THIGH",
+    "HIP_GLUTE"
+   ],
+   "intensityAxes": [
+    "ROM",
+    "REPS"
+   ],
+   "intensityAxesNote": {
+    "ko": "유지가 없는 동적 동작이라 가동범위(움직임 크기)와 반복 횟수로 단계를 나눈다.",
+    "en": "Dynamic, no hold: levels differ by range (size of movement) and repetitions."
+   },
+   "repsUnit": "TOTAL",
+   "sources": [
+    {
+     "source": "K2",
+     "item": "p.4 ⑨"
+    }
+   ],
+   "cautions": [],
+   "variants": {
+    "LOW": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "얕게 굽혔다 폄",
+      "en": "Bend the knees shallowly and straighten"
+     },
+     "holdSec": null,
+     "reps": 5,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "KNEE",
+       "side": "BOTH"
+      },
+      {
+       "region": "FRONT_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      }
+     ],
+     "images": [
+      "stretch_c37_low_1",
+      "stretch_c37_low_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    },
+    "MEDIUM": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "허리를 곧게 하고 무릎을 굽혔다 폄",
+      "en": "Keep the back straight, bend the knees and straighten"
+     },
+     "holdSec": null,
+     "reps": 8,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "KNEE",
+       "side": "BOTH"
+      },
+      {
+       "region": "FRONT_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c37_medium_1",
+      "stretch_c37_medium_2"
+     ],
+     "adjusted": false,
+     "basis": [
+      {
+       "source": "K2",
+       "item": "p.4 ⑨"
+      }
+     ]
+    },
+    "HIGH": {
+     "posture": "STANDING",
+     "rom": {
+      "ko": "깊게",
+      "en": "Bend deeply"
+     },
+     "holdSec": null,
+     "reps": 10,
+     "sets": 1,
+     "involved": [
+      {
+       "region": "KNEE",
+       "side": "BOTH"
+      },
+      {
+       "region": "FRONT_THIGH",
+       "side": "BOTH"
+      },
+      {
+       "region": "HIP_GLUTE",
+       "side": "BOTH"
+      },
+      {
+       "region": "CALF_ANKLE",
+       "side": "BOTH"
+      },
+      {
+       "region": "SHOULDER",
+       "side": "BOTH"
+      },
+      {
+       "region": "LOWER_BACK",
+       "side": "MIDLINE"
+      }
+     ],
+     "images": [
+      "stretch_c37_high_1",
+      "stretch_c37_high_2"
+     ],
+     "adjusted": true,
+     "basis": []
+    }
+   }
+  }
+ ],
+ "routines": [
+  {
+   "id": "neck_break",
+   "name": {
+    "ko": "목·어깨 쉬는 시간",
+    "en": "Neck and shoulder break"
+   },
+   "category": "NECK",
+   "items": [
+    {
+     "exerciseId": "c01",
+     "intensity": "MEDIUM",
+     "side": null
+    },
+    {
+     "exerciseId": "c02",
+     "intensity": "MEDIUM",
+     "side": "RIGHT"
+    },
+    {
+     "exerciseId": "c02",
+     "intensity": "MEDIUM",
+     "side": "LEFT"
+    },
+    {
+     "exerciseId": "c07",
+     "intensity": "MEDIUM",
+     "side": null
+    },
+    {
+     "exerciseId": "c10",
+     "intensity": "MEDIUM",
+     "side": null
+    }
+   ]
+  },
+  {
+   "id": "full_body_break",
+   "name": {
+    "ko": "전신 쉬는 시간",
+    "en": "Whole-body break"
+   },
+   "category": "FULL_BODY",
+   "items": [
+    {
+     "exerciseId": "c14",
+     "intensity": "MEDIUM",
+     "side": null
+    },
+    {
+     "exerciseId": "c21",
+     "intensity": "MEDIUM",
+     "side": "RIGHT"
+    },
+    {
+     "exerciseId": "c21",
+     "intensity": "MEDIUM",
+     "side": "LEFT"
+    },
+    {
+     "exerciseId": "c25",
+     "intensity": "LOW",
+     "side": null
+    },
+    {
+     "exerciseId": "c31",
+     "intensity": "MEDIUM",
+     "side": "RIGHT"
+    },
+    {
+     "exerciseId": "c31",
+     "intensity": "MEDIUM",
+     "side": "LEFT"
+    },
+    {
+     "exerciseId": "c34",
+     "intensity": "LOW",
+     "side": "RIGHT"
+    },
+    {
+     "exerciseId": "c34",
+     "intensity": "LOW",
+     "side": "LEFT"
+    }
+   ]
+  }
+ ]
+}
