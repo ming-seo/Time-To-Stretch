@@ -3,9 +3,9 @@
 Key = drawable name without the "stretch_" prefix: <exercise>_<level>_<frame>,
 for example c02_medium_1. Static exercises have one frame per level, dynamic
 ones two (start and end of the movement). "ref" records which source picture
-or video scene the pose was read from (source ids: docs/design/stretch-catalog.md §1).
+or video scene the pose was read from (source ids: docs/design/stretch-catalog.md §4).
 Levels without a source picture are adjusted from the medium pose by the ROM
-rule in §8.1 and say so ("조정").
+rule in §5.4 and say so ("조정").
 
 Working side (R) = the person's right. Front view: on the viewer's left.
 Side view: the person faces right and R is the near side.

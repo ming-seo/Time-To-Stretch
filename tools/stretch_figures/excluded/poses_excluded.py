@@ -1,4 +1,4 @@
-"""Poses of the exercises taken out of the catalog (docs/design/stretch-catalog.md §12).
+"""Poses of the exercises taken out of the catalog (docs/design/stretch-catalog.md 부록 A).
 
 Their main movement cannot be checked with a phone camera in front of a seated or
 standing user, so they are kept here instead of in the app. Importing this module

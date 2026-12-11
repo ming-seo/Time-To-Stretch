@@ -1,5 +1,5 @@
 {
- "doc": "docs/design/stretch-catalog.md §12",
+ "doc": "docs/design/stretch-catalog.md 부록 A",
  "note": {
   "ko": "카메라로 확인할 수 없어 앱 카탈로그에서 뺀 동작. 형식은 stretch_catalog.json의 exercises와 같고 그림은 drawable/에 있다.",
   "en": "Exercises taken out of the app catalog because a phone camera cannot check them. Same format as exercises in stretch_catalog.json; images are in drawable/."

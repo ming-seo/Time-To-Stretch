@@ -3,7 +3,7 @@ package com.example.tts.stretch.catalog
 import android.content.Context
 import com.example.tts.AppLanguage
 
-/** Body regions used for both target and involved labels (docs/design/stretch-catalog.md §4). */
+/** Body regions used for both target and involved labels (docs/design/stretch-catalog.md §5.1). */
 enum class BodyRegion(val midline: Boolean) {
     NECK(true), SHOULDER(false), CHEST(false), UPPER_BACK(true), SIDE_TRUNK(false), LOWER_BACK(true),
     ELBOW_ARM(false), WRIST_HAND(false), HIP_GLUTE(false), FRONT_THIGH(false), BACK_THIGH(false),
@@ -59,7 +59,7 @@ data class Variant(
     val involved: List<InvolvedRegion>,
     /** Drawable names, drawn for the right side; mirror them for the left. */
     val images: List<String>,
-    /** True when no source shows this level and it was set by the ROM rule (doc §8.1). */
+    /** True when no source shows this level and it was set by the ROM rule (doc §5.4). */
     val adjusted: Boolean,
     val basis: List<SourceRef>,
 ) {
