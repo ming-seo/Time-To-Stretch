@@ -116,4 +116,31 @@
     <string name="step_left_45">Left 45°</string>
     <string name="step_right_22">Right 22.5°</string>
     <string name="step_right_45">Right 45°</string>
+
+    <!-- Camera-verified stretch routines (catalog routines, phone propped up facing the user) -->
+    <string name="stretch_neck_button">Neck stretch</string>
+    <string name="stretch_body_button">Full-body stretch</string>
+    <string name="stretch_screen_title">Neck Stretch</string>
+    <string name="stretch_body_title">Full-Body Stretch</string>
+    <string name="stretch_step">Step %1$d of %2$d</string>
+    <string name="step_title_side">%1$s · %2$s</string>
+    <string name="side_right">Right</string>
+    <string name="side_left">Left</string>
+    <string name="routine_baseline_sitting">Sit comfortably and face the phone</string>
+    <string name="routine_baseline_sitting_hint">Prop the phone up so your upper body, head to waist, is in view with room above your head for raised hands, and hold still until the bar fills.</string>
+    <string name="body_baseline">Prop the phone up and step back</string>
+    <string name="body_baseline_hint">Stand straight facing the phone until the bar fills. Head to knees must be in view. A plain background like a wall works best.</string>
+    <string name="body_step_back">Move back until you are fully in view</string>
+    <string name="body_not_visible">Keep your arms and body in view</string>
+    <string name="count_hold">Hold %1$d of %2$d · %3$d s</string>
+    <string name="count_reps">%1$d of %2$d reps</string>
+    <string name="count_timed">%1$d s · not camera-checked</string>
+    <string name="follow_picture">Follow the picture on screen</string>
+    <string name="release_pose">Ease out of the pose, then go again</string>
+    <string name="stretch_hold">Good, hold it</string>
+    <string name="stretch_more">A little more · %1$d%% of the target</string>
+    <string name="stretch_done_title">Stretch complete</string>
+    <string name="stretch_done_hint_neck">Neck tilt strain is back to 0.</string>
+    <string name="stretch_done_hint_body">Sitting strain is back to 0.</string>
+    <string name="stretch_close">Done</string>
 </resources>

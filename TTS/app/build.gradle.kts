@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.androidx.camera.view)
     implementation(libs.mlkit.face.detection)
     implementation(libs.mlkit.pose.detection)
+    implementation(libs.mlkit.pose.detection.accurate)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
     androidTestImplementation(libs.androidx.espresso.core)

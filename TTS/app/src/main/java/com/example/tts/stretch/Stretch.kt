@@ -8,16 +8,18 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import com.example.tts.ActivityTransitionReceiver
 import com.example.tts.AppLanguage
-import com.example.tts.MainActivity
 import com.example.tts.R
 import com.example.tts.SedentaryTracker
 import com.example.tts.neck.NeckDebtCalculator
+import com.example.tts.neck.NeckLiveState
 import com.example.tts.neck.NeckSensingService
 import com.google.android.gms.location.ActivityRecognition
 import com.google.android.gms.location.ActivityTransition
@@ -30,6 +32,8 @@ import com.google.android.gms.location.DetectedActivity
  * D_n and each is judged on its own: a neck reminder when D_n crosses [THRESHOLD_N], a sitting reminder
  * when D_s crosses [THRESHOLD_S], each with its own cooldown.
  */
+enum class StretchKind { NECK, BODY }
+
 object Stretch {
 
     /** User turned background monitoring on: start the engine now and again after reboot. */
@@ -85,11 +89,11 @@ object Stretch {
         Log.d(TAG, "D_n=%.2f D_s=%.2f".format(dn, ds))
 
         if (dn >= THRESHOLD_N && now - prefs.getLong(KEY_LAST_NECK_NOTIFIED_AT, 0L) >= COOLDOWN_MS) {
-            notifyStretch(context, R.string.stretch_reason_neck, "D_n", dn, THRESHOLD_N, NECK_NOTIFICATION_ID)
+            notifyStretch(context, R.string.stretch_reason_neck, "D_n", dn, THRESHOLD_N, NECK_NOTIFICATION_ID, StretchKind.NECK)
             prefs.edit { putLong(KEY_LAST_NECK_NOTIFIED_AT, now) }
         }
         if (ds >= THRESHOLD_S && now - prefs.getLong(KEY_LAST_SIT_NOTIFIED_AT, 0L) >= COOLDOWN_MS) {
-            notifyStretch(context, R.string.stretch_reason_sit, "D_s", ds, THRESHOLD_S, SIT_NOTIFICATION_ID)
+            notifyStretch(context, R.string.stretch_reason_sit, "D_s", ds, THRESHOLD_S, SIT_NOTIFICATION_ID, StretchKind.BODY)
             prefs.edit { putLong(KEY_LAST_SIT_NOTIFIED_AT, now) }
         }
     }
@@ -98,14 +102,63 @@ object Stretch {
      * Zeroes D_n, D_s and both reminder cooldowns. Call only while the service is stopped:
      * NeckSensingService keeps D_n in memory and would write the old value back on its next cycle.
      */
-    fun resetDebts(context: Context) {
-        context.getSharedPreferences(NeckDebtCalculator.PREFS, Context.MODE_PRIVATE)
-            .edit { putFloat(NeckDebtCalculator.KEY_DEBT, 0f) }
-        SedentaryTracker(context).resetDebt()
-        prefs(context).edit {
-            remove(KEY_LAST_NECK_NOTIFIED_AT)
-            remove(KEY_LAST_SIT_NOTIFIED_AT)
+    fun resetDebts(context: Context, kinds: Set<StretchKind> = StretchKind.entries.toSet()) {
+        if (StretchKind.NECK in kinds) {
+            context.getSharedPreferences(NeckDebtCalculator.PREFS, Context.MODE_PRIVATE)
+                .edit { putFloat(NeckDebtCalculator.KEY_DEBT, 0f) }
         }
+        if (StretchKind.BODY in kinds) SedentaryTracker(context).resetDebt()
+        prefs(context).edit {
+            if (StretchKind.NECK in kinds) remove(KEY_LAST_NECK_NOTIFIED_AT)
+            if (StretchKind.BODY in kinds) remove(KEY_LAST_SIT_NOTIFIED_AT)
+        }
+    }
+
+    /**
+     * [resetDebts] that is safe while monitoring runs. Only D_n lives in the service's memory, so only a neck reset
+     * stops the service, resets once it is gone and starts it again; D_s is read from prefs and resets in place.
+     * [onDone] runs on the main thread.
+     */
+    fun resetDebtsSafely(context: Context, kinds: Set<StretchKind> = StretchKind.entries.toSet(), onDone: () -> Unit) {
+        val app = context.applicationContext
+        if (StretchKind.NECK !in kinds || !NeckLiveState.running) {
+            resetDebts(app, kinds)
+            onDone()
+            return
+        }
+        disable(app)
+        val handler = Handler(Looper.getMainLooper())
+        val deadline = System.currentTimeMillis() + RESET_WAIT_MS
+        handler.post(object : Runnable {
+            override fun run() {
+                if (NeckLiveState.running && System.currentTimeMillis() < deadline) {
+                    handler.postDelayed(this, 100)
+                    return
+                }
+                resetDebts(app, kinds)
+                enable(app)
+                onDone()
+            }
+        })
+    }
+
+    /**
+     * Neck debt is relieved by neck stretches and sitting debt by moving the whole body: suggest the one whose debt
+     * is closer to its own reminder threshold.
+     */
+    fun recommendedKind(context: Context): StretchKind {
+        val dn = context.getSharedPreferences(NeckDebtCalculator.PREFS, Context.MODE_PRIVATE)
+            .getFloat(NeckDebtCalculator.KEY_DEBT, 0f).toDouble()
+        val ds = SedentaryTracker(context).getDebt()
+        return if (dn / THRESHOLD_N >= ds / THRESHOLD_S) StretchKind.NECK else StretchKind.BODY
+    }
+
+    /** A verified stretch pays back its own debt and dismisses that reminder. */
+    fun onStretchCompleted(context: Context, kind: StretchKind, onDone: () -> Unit) {
+        context.getSystemService(NotificationManager::class.java)
+            .cancel(if (kind == StretchKind.NECK) NECK_NOTIFICATION_ID else SIT_NOTIFICATION_ID)
+        prefs(context).edit { putLong(KEY_LAST_STRETCH_AT, System.currentTimeMillis()) }
+        resetDebtsSafely(context, setOf(kind), onDone)
     }
 
     fun lastEvalAt(context: Context): Long = prefs(context).getLong(KEY_LAST_EVAL_AT, 0L)
@@ -147,6 +200,7 @@ object Stretch {
         debt: Double,
         threshold: Double,
         notificationId: Int,
+        kind: StretchKind,
     ) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
@@ -158,8 +212,10 @@ object Stretch {
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_ID, localized.getString(R.string.channel_stretch), NotificationManager.IMPORTANCE_DEFAULT)
         )
+        // Tapping opens the matching camera stretch; one request code per reminder so the two intents stay distinct.
         val open = PendingIntent.getActivity(
-            context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+            context, notificationId, StretchActivity.intent(context, kind),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
         val reason = localized.getString(reasonRes)
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -181,6 +237,8 @@ object Stretch {
     private const val KEY_LAST_EVAL_AT = "last_eval_at"
     private const val KEY_LAST_NECK_NOTIFIED_AT = "last_neck_notified_at"
     private const val KEY_LAST_SIT_NOTIFIED_AT = "last_sit_notified_at"
+    private const val KEY_LAST_STRETCH_AT = "last_stretch_at"
+    private const val RESET_WAIT_MS = 3000L
     private const val CHANNEL_ID = "stretch_reminder"
     private const val NECK_NOTIFICATION_ID = 3001
     private const val SIT_NOTIFICATION_ID = 3002

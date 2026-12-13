@@ -115,4 +115,31 @@
     <string name="step_left_45">왼쪽 45°</string>
     <string name="step_right_22">오른쪽 22.5°</string>
     <string name="step_right_45">오른쪽 45°</string>
+
+    <!-- 카메라로 확인하는 스트레칭 루틴 (카탈로그 루틴, 폰을 세워 두고 정면에서) -->
+    <string name="stretch_neck_button">목 스트레칭</string>
+    <string name="stretch_body_button">전신 스트레칭</string>
+    <string name="stretch_screen_title">목 스트레칭</string>
+    <string name="stretch_body_title">전신 스트레칭</string>
+    <string name="stretch_step">%2$d단계 중 %1$d단계</string>
+    <string name="step_title_side">%1$s · %2$s</string>
+    <string name="side_right">오른쪽</string>
+    <string name="side_left">왼쪽</string>
+    <string name="routine_baseline_sitting">편하게 앉아 폰을 정면으로 보세요</string>
+    <string name="routine_baseline_sitting_hint">폰을 세워 두고 머리부터 허리까지, 머리 위로 팔을 뻗어도 손이 보이게 한 뒤 바가 찰 때까지 가만히 계세요.</string>
+    <string name="body_baseline">폰을 세워 두고 뒤로 물러나 서세요</string>
+    <string name="body_baseline_hint">바가 찰 때까지 폰을 보고 똑바로 서 계세요. 머리부터 무릎까지 화면에 들어와야 해요. 벽처럼 단순한 배경 앞에 서면 더 잘 잡혀요.</string>
+    <string name="body_step_back">몸이 다 보이도록 뒤로 물러나 주세요</string>
+    <string name="body_not_visible">팔과 몸이 화면에 보이게 해 주세요</string>
+    <string name="count_hold">%2$d회 중 %1$d회 · %3$d초 유지</string>
+    <string name="count_reps">%2$d회 중 %1$d회</string>
+    <string name="count_timed">%1$d초 · 카메라로 확인하지 않음</string>
+    <string name="follow_picture">화면의 그림을 보며 따라 하세요</string>
+    <string name="release_pose">자세를 풀었다가 다시 해 주세요</string>
+    <string name="stretch_hold">좋아요, 그대로 유지하세요</string>
+    <string name="stretch_more">조금 더 · 목표의 %1$d%%</string>
+    <string name="stretch_done_title">스트레칭 완료</string>
+    <string name="stretch_done_hint_neck">목 기울기 부담을 0으로 되돌렸어요.</string>
+    <string name="stretch_done_hint_body">앉은 시간 부담을 0으로 되돌렸어요.</string>
+    <string name="stretch_close">닫기</string>
 </resources>

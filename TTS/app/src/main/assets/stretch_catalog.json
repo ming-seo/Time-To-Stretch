@@ -153,7 +153,7 @@
       "ko": "손 없이 고개만 천천히 숙여 목 뒤가 살짝 당길 때까지",
       "en": "Lower the head slowly without hands until the back of the neck feels a light pull"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -183,7 +183,7 @@
       "ko": "깍지 낀 손을 뒤통수에 대고 아래로 지그시 당김",
       "en": "Clasp hands on the back of the head and gently pull down"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -231,7 +231,7 @@
       "ko": "중과 같은 자세로 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -323,7 +323,7 @@
       "ko": "손 없이 귀를 어깨 쪽으로 기울임",
       "en": "Tilt the ear toward the shoulder without hands"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -348,7 +348,7 @@
       "ko": "하는 쪽 손을 머리 위에 얹고 옆으로 지그시 당김",
       "en": "Rest the working-side hand on the head and gently pull sideways"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -396,7 +396,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -479,7 +479,7 @@
       "ko": "손 없이 코를 하는 쪽 겨드랑이 방향으로 숙임",
       "en": "Without hands, lower the nose toward the working-side armpit"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -504,7 +504,7 @@
       "ko": "하는 쪽 손으로 뒤통수를 대각선 앞으로 지그시 당김",
       "en": "With the working-side hand, gently pull the back of the head diagonally forward"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -548,7 +548,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -640,7 +640,7 @@
       "ko": "엄지를 턱 밑에 대고 시선이 천장과 벽 사이를 볼 만큼만",
       "en": "Thumbs under the chin; look only up to where the ceiling meets the wall"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -677,7 +677,7 @@
       "ko": "엄지로 턱을 받쳐 위로 밀어 올림",
       "en": "Support the chin with the thumbs and push it upward"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -719,7 +719,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1248,7 +1248,7 @@
       "ko": "하는 쪽 팔을 가슴 앞으로 가로질러 놓고 반대 손은 팔꿈치에 대기만",
       "en": "Lay the working arm across the chest; the other hand only rests on the elbow"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1285,7 +1285,7 @@
       "ko": "반대 팔로 하는 쪽 팔을 몸쪽으로 당김",
       "en": "Pull the working arm toward the body with the other arm"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1341,7 +1341,7 @@
       "ko": "당기면서 몸통을 반대쪽으로 살짝 돌림",
       "en": "Pull while turning the trunk slightly the other way"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1461,7 +1461,7 @@
       "ko": "하는 쪽 팔을 머리 뒤로 접기만(손으로 당기지 않음)",
       "en": "Fold the working arm behind the head without pulling"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1490,7 +1490,7 @@
       "ko": "반대 손으로 하는 쪽 팔꿈치를 잡아 당김",
       "en": "Hold the working elbow with the other hand and pull"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1546,7 +1546,7 @@
       "ko": "아래쪽 대각선으로 당겨 옆구리까지",
       "en": "Pull diagonally downward, into the side of the trunk"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1656,7 +1656,7 @@
       "ko": "등 뒤로 손을 맞잡고 가슴만 폄",
       "en": "Clasp hands behind the back and open the chest"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1694,7 +1694,7 @@
       "ko": "맞잡은 팔을 뒤로 들어 올림",
       "en": "Lift the clasped arms backward"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1738,7 +1738,7 @@
       "ko": "팔을 들고 고개까지 젖힘",
       "en": "Lift the arms and tilt the head back too"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1821,7 +1821,7 @@
       "ko": "팔을 옆으로 들고 뒤로 조금",
       "en": "Arms raised to the sides, pull back a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1854,7 +1854,7 @@
       "ko": "날개뼈를 모으며 뒤로 당김",
       "en": "Pull back, squeezing the shoulder blades"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1887,7 +1887,7 @@
       "ko": "뒤쪽으로 최대한 당김",
       "en": "Pull back as far as possible"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -1973,7 +1973,7 @@
       "ko": "머리 뒤 깍지, 팔꿈치만 벌려 가슴을 엶",
       "en": "Hands clasped behind the head, only open the elbows to open the chest"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2010,7 +2010,7 @@
       "ko": "등받이 쪽으로 상체를 뒤로 젖혀 목과 가슴을 늘임",
       "en": "Lean the upper body back toward the backrest to stretch the neck and chest"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2058,7 +2058,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2153,7 +2153,7 @@
       "ko": "깍지 끼고 팔만 앞으로 뻗음",
       "en": "Clasp hands and only reach the arms forward"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2186,7 +2186,7 @@
       "ko": "어깨를 밀어내듯 뻗고 머리를 조금 숙임",
       "en": "Push forward as if pushing the shoulders out, head slightly down"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2232,7 +2232,7 @@
       "ko": "더 멀리 밀며 머리를 숙여 등을 끝까지 둥글게",
       "en": "Push farther and lower the head to round the back fully"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2325,7 +2325,7 @@
       "ko": "깍지 끼고 머리 위로(팔꿈치가 조금 굽어도 됨)",
       "en": "Clasp hands over the head (elbows may bend a little)"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2362,7 +2362,7 @@
       "ko": "팔을 쭉 펴서 위로 뻗음",
       "en": "Straighten the arms and reach up"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2408,7 +2408,7 @@
       "ko": "손바닥을 위로 뒤집어 끝까지 뻗음",
       "en": "Turn the palms up and reach to the end"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2500,7 +2500,7 @@
       "ko": "팔 벌리고 가슴만 내밈(시선 정면)",
       "en": "Open the arms and push the chest out (eyes forward)"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2529,7 +2529,7 @@
       "ko": "하늘을 보며 가슴을 내밂",
       "en": "Look up and push the chest out"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2571,7 +2571,7 @@
       "ko": "중에서 상체를 조금 더 뒤로",
       "en": "As medium, leaning the upper body back a little more"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2656,7 +2656,7 @@
       "ko": "손등을 허리에 대기만",
       "en": "Only place the back of the hand on the waist"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2685,7 +2685,7 @@
       "ko": "반대 손으로 하는 쪽 팔꿈치를 잡아 안쪽으로 당김",
       "en": "Hold the working elbow with the other hand and pull it inward"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2731,7 +2731,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2822,7 +2822,7 @@
       "ko": "하는 쪽 팔을 앞으로 뻗고 손바닥만 세움(당기지 않음)",
       "en": "Reach the working arm forward and only raise the palm (no pulling)"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2851,7 +2851,7 @@
       "ko": "반대 손으로 손가락을 몸쪽으로 당김",
       "en": "Pull the fingers toward the body with the other hand"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -2899,7 +2899,7 @@
       "ko": "팔꿈치를 완전히 펴고 끝까지 당김(손바닥 위·아래 두 방향)",
       "en": "Straighten the elbow fully and pull to the end (palm up and palm down)"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3116,7 +3116,7 @@
       "ko": "손등만 맞댐(팔꿈치는 낮게)",
       "en": "Only put the backs of the hands together (elbows low)"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3145,7 +3145,7 @@
       "ko": "팔꿈치를 같은 높이로 들고 누름",
       "en": "Raise the elbows to the same height and press"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3179,7 +3179,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3390,7 +3390,7 @@
       "ko": "반대 손으로 의자를 짚고 하는 쪽 팔만 들어 옆으로 굽힘",
       "en": "Hold the chair with the other hand, raise only the working arm and bend sideways"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3434,7 +3434,7 @@
       "ko": "깍지 낀 두 팔을 위로 올려 옆으로 굽힘",
       "en": "Raise both clasped arms and bend sideways"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3492,7 +3492,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3595,7 +3595,7 @@
       "ko": "손을 허리에 두고 상체만 조금 돌림",
       "en": "Hands on the waist, turn the upper body a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3624,7 +3624,7 @@
       "ko": "양손을 앞뒤로 두고 허리를 비틂",
       "en": "One hand in front and one behind, twist the waist"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3686,7 +3686,7 @@
       "ko": "한 손으로 의자를 짚고 시선까지 뒤로 돌림",
       "en": "Hold the chair with one hand and turn until the eyes look back"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3791,7 +3791,7 @@
       "ko": "손으로 허리를 받치고 가슴만 살짝 듦",
       "en": "Support the lower back with the hands and only lift the chest a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3828,7 +3828,7 @@
       "ko": "상체를 천천히 뒤로 젖힘",
       "en": "Lean the upper body back slowly"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -3874,7 +3874,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4103,7 +4103,7 @@
       "ko": "손을 허벅지에 두고 조금 숙임",
       "en": "Hands on the thigh, bend a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4144,7 +4144,7 @@
       "ko": "무릎을 잡고 허리를 숙임",
       "en": "Hold the knee and bend at the waist"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4198,7 +4198,7 @@
       "ko": "손을 발끝 쪽으로 내림",
       "en": "Lower the hands toward the toes"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4291,7 +4291,7 @@
       "ko": "손이 무릎에 닿을 만큼",
       "en": "Until the hands reach the knees"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4332,7 +4332,7 @@
       "ko": "손이 정강이에 닿을 만큼",
       "en": "Until the hands reach the shins"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4373,7 +4373,7 @@
       "ko": "손이 바닥에 닿을 때까지",
       "en": "Until the hands touch the floor"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4461,7 +4461,7 @@
       "ko": "반쯤 숙임",
       "en": "Bend halfway"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4502,7 +4502,7 @@
       "ko": "다리 뒤가 당길 때까지 숙임",
       "en": "Bend until the back of the legs feels a pull"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4548,7 +4548,7 @@
       "ko": "숙인 채 깍지 낀 팔을 머리 쪽으로 더 넘김",
       "en": "While bent, lift the clasped arms further toward the head"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4638,7 +4638,7 @@
       "ko": "하는 쪽 발을 의자 위로 올리고 양손으로 무릎을 당김",
       "en": "Seated: put the working foot up on the seat and pull the knee with both hands"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4694,7 +4694,7 @@
       "ko": "무릎을 두 손으로 잡고 몸쪽으로 당김",
       "en": "Standing: hold the knee with both hands and pull it toward the body"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4760,7 +4760,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Standing: same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4870,7 +4870,7 @@
       "ko": "의자를 잡고 발목을 잡아 조금 당김",
       "en": "Hold a chair, grab the ankle and pull a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4915,7 +4915,7 @@
       "ko": "의자를 잡고 발을 엉덩이 쪽으로 당김",
       "en": "Hold a chair and pull the foot toward the buttock"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -4967,7 +4967,7 @@
       "ko": "의자 없이 반대 팔을 앞으로 뻗어 균형을 잡고 당김",
       "en": "Without a chair, reach the other arm forward for balance and pull"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -5072,7 +5072,7 @@
       "ko": "다리를 넓게 벌리고 상체를 비틀어 하는 쪽 어깨를 아래로",
       "en": "Seated: legs wide, twist and lower the working shoulder"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -5128,7 +5128,7 @@
       "ko": "다리를 넓게 벌리고 손을 무릎에 대고 허리를 비틂",
       "en": "Standing: legs wide, hands on the knees, twist the waist"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -5190,7 +5190,7 @@
       "ko": "중에서 더 낮게 앉으며 끝 범위까지",
       "en": "Standing: as medium, sitting lower, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [

@@ -52,7 +52,7 @@
       "ko": "손을 무릎에 두고 반쯤 숙임",
       "en": "Hands on the knees, bend halfway"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -81,7 +81,7 @@
       "ko": "상체를 허벅지 가까이까지 천천히 내림",
       "en": "Lower the upper body slowly close to the thighs"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -121,7 +121,7 @@
       "ko": "손이 바닥을 향하게 끝까지",
       "en": "Bend fully, hands toward the floor"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -200,7 +200,7 @@
       "ko": "의자 등받이(높은 곳)를 짚고 숙임",
       "en": "Hold the chair backrest (higher) and bend"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -241,7 +241,7 @@
       "ko": "다리를 넓게 벌리고 의자를 짚고 숙임(등은 조금 젖히듯)",
       "en": "Feet wide, hands on the chair, bend with the back slightly arched"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -287,7 +287,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -375,7 +375,7 @@
       "ko": "하는 쪽 다리를 조금만 뒤로",
       "en": "Step the working leg back only a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -424,7 +424,7 @@
       "ko": "다리를 뒤로 보내 종아리를 늘림",
       "en": "Step the leg back to stretch the calf"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -478,7 +478,7 @@
       "ko": "더 멀리, 뒤꿈치는 바닥에 붙인 채",
       "en": "Step farther back, keeping the heel on the floor"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -575,7 +575,7 @@
       "ko": "발끝만 조금 듦",
       "en": "Lift only the toes a little"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -612,7 +612,7 @@
       "ko": "반대 무릎을 굽히며 발끝을 위로",
       "en": "Bend the other knee and lift the toes"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -654,7 +654,7 @@
       "ko": "상체를 조금 앞으로 숙여 끝까지",
       "en": "Lean the upper body forward a little, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -748,7 +748,7 @@
       "ko": "발을 바닥에 둔 채 발끝을 몸쪽으로",
       "en": "Foot on the floor, pull the toes toward the body"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -774,7 +774,7 @@
       "ko": "의자를 잡고 다리를 펴서 든 채 발끝을 당김",
       "en": "Hold the chair, raise the straight leg and pull the toes"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -818,7 +818,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -904,7 +904,7 @@
       "ko": "의자를 잡고 발등을 바닥에 가볍게 댐",
       "en": "Hold a chair and lightly put the top of the foot on the floor"
      },
-     "holdSec": 10,
+     "holdSec": 7,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -945,7 +945,7 @@
       "ko": "발목을 천천히 눌러 늘림",
       "en": "Press the ankle slowly to stretch"
      },
-     "holdSec": 15,
+     "holdSec": 10,
      "reps": 2,
      "sets": 1,
      "involved": [
@@ -993,7 +993,7 @@
       "ko": "중과 같이 끝 범위까지",
       "en": "Same as medium, to the end of the range"
      },
-     "holdSec": 20,
+     "holdSec": 15,
      "reps": 2,
      "sets": 1,
      "involved": [

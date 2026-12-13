@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card panel for the catalog figures, which are drawn in the app's color tokens to sit on a card. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/secondary_grouped_bg" />
+    <corners android:radius="12dp" />
+</shape>

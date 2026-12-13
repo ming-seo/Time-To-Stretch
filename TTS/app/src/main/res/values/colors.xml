@@ -4,6 +4,7 @@
     <color name="tint">#FF0066D6</color>
     <color name="on_tint">#FFFFFFFF</color>
     <color name="tint_ink">#FF0066D6</color>
+    <color name="tint_fill">#1F0066D6</color>
 
     <color name="red">#FFD70015</color>
     <color name="green">#FF1F7A35</color>

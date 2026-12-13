@@ -3,7 +3,9 @@ package com.example.tts
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
@@ -31,6 +33,9 @@ import com.example.tts.neck.NeckActivity
 import com.example.tts.neck.NeckDebtCalculator
 import com.example.tts.neck.NeckLiveState
 import com.example.tts.stretch.Stretch
+import com.example.tts.stretch.StretchActivity
+import com.example.tts.stretch.StretchKind
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -51,6 +56,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvSitState: TextView
     private lateinit var tvLastEval: TextView
     private lateinit var tvLog: TextView
+    private lateinit var btnStretchNeck: MaterialButton
+    private lateinit var btnStretchBody: MaterialButton
 
     /** Set while refreshUi syncs the switch, so the change isn't taken as a user tap. */
     private var syncingSwitch = false
@@ -109,6 +116,15 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, NeckActivity::class.java))
         }
         findViewById<View>(R.id.btnLanguage).setOnClickListener { AppLanguage.toggle(this) }
+        btnStretchNeck = findViewById(R.id.btnStretchNeck)
+        btnStretchBody = findViewById(R.id.btnStretchBody)
+        btnStretchNeck.setOnClickListener { startActivity(StretchActivity.intent(this, StretchKind.NECK)) }
+        btnStretchBody.setOnClickListener { startActivity(StretchActivity.intent(this, StretchKind.BODY)) }
+        // Debug builds only: long-press opens the stretch test screen (every catalog move, skippable, criteria shown).
+        if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
+            btnStretchNeck.setOnLongClickListener { startActivity(StretchActivity.testIntent(this, StretchKind.NECK)); true }
+            btnStretchBody.setOnLongClickListener { startActivity(StretchActivity.testIntent(this, StretchKind.BODY)); true }
+        }
         findViewById<View>(R.id.rowResetDebts).setOnClickListener { confirmResetDebts() }
         findViewById<View>(R.id.btnClearLog).setOnClickListener {
             tracker.clearLog()
@@ -181,31 +197,11 @@ class MainActivity : AppCompatActivity() {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(this, R.color.red))
     }
 
-    /** The service holds D_n in memory, so while it runs: stop it, reset once it is gone, then start it again. */
     private fun resetDebts() {
-        if (!NeckLiveState.running) {
-            Stretch.resetDebts(this)
-            onResetDone()
-            return
+        Stretch.resetDebtsSafely(this) {
+            Toast.makeText(this, R.string.reset_d_done, Toast.LENGTH_SHORT).show()
+            refreshUi()
         }
-        Stretch.disable(this)
-        val deadline = System.currentTimeMillis() + RESET_WAIT_MS
-        refreshHandler.post(object : Runnable {
-            override fun run() {
-                if (NeckLiveState.running && System.currentTimeMillis() < deadline) {
-                    refreshHandler.postDelayed(this, 100)
-                    return
-                }
-                Stretch.resetDebts(this@MainActivity)
-                Stretch.enable(this@MainActivity)
-                onResetDone()
-            }
-        })
-    }
-
-    private fun onResetDone() {
-        Toast.makeText(this, R.string.reset_d_done, Toast.LENGTH_SHORT).show()
-        refreshUi()
     }
 
     private fun refreshUi() {
@@ -236,6 +232,9 @@ class MainActivity : AppCompatActivity() {
         val ds = tracker.getDebt()
         showProgress(dn, Stretch.THRESHOLD_N, tvNeckTotal, progressNeck)
         showProgress(ds, Stretch.THRESHOLD_S, tvSitTotal, progressSit)
+        val neckFirst = Stretch.recommendedKind(this) == StretchKind.NECK
+        emphasize(btnStretchNeck, neckFirst)
+        emphasize(btnStretchBody, !neckFirst)
 
         tvNeckDebt.text = ONE_DECIMAL.format(dn)
         tvSitDebt.text = ONE_DECIMAL.format(ds)
@@ -262,6 +261,14 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    /** Filled for the suggested stretch, tinted for the other (one main action per screen). */
+    private fun emphasize(button: MaterialButton, primary: Boolean) {
+        button.backgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(this, if (primary) R.color.tint else R.color.tint_fill)
+        )
+        button.setTextColor(ContextCompat.getColor(this, if (primary) R.color.on_tint else R.color.tint_ink))
+    }
+
     /** Stored lines look like "STILL ENTER @ 18:59:33"; show them in plain words. */
     private fun describeLogLine(line: String): String {
         val (event, time) = line.split(" @ ").let { it[0] to it.getOrElse(1) { "" } }
@@ -271,7 +278,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val REFRESH_INTERVAL_MS = 1000L
-        private const val RESET_WAIT_MS = 3000L
         private const val WARN_FRACTION = 0.8
         private const val ONE_DECIMAL = "%.1f"
         private val TIME_FORMAT = SimpleDateFormat("HH:mm:ss", Locale.getDefault())

@@ -101,6 +101,11 @@
         <item name="android:textColor">@color/label</item>
         <item name="android:fontFeatureSettings">tnum</item>
     </style>
+    <style name="Text.TTS.Title2" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/label</item>
+    </style>
     <style name="Text.TTS.Body" parent="">
         <item name="android:textSize">17sp</item>
         <item name="android:textColor">@color/label</item>

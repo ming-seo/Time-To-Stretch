@@ -47,6 +47,12 @@
             android:label="@string/collect_title"
             android:screenOrientation="portrait" />
 
+        <activity
+            android:name=".stretch.StretchActivity"
+            android:exported="false"
+            android:label="@string/stretch_screen_title"
+            android:screenOrientation="portrait" />
+
         <receiver
             android:name=".ActivityTransitionReceiver"
             android:exported="false" />

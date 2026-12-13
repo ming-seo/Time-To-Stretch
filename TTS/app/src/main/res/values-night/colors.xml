@@ -3,6 +3,7 @@
     <color name="tint">#FF0A6CDB</color>
     <color name="on_tint">#FFFFFFFF</color>
     <color name="tint_ink">#FF409CFF</color>
+    <color name="tint_fill">#26409CFF</color>
 
     <color name="red">#FFFF453A</color>
     <color name="green">#FF30D158</color>
