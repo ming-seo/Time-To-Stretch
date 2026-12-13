@@ -29,6 +29,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.example.tts.neck.NeckActivity
+import com.example.tts.neck.NeckCollectActivity
 import com.example.tts.neck.NeckDebtCalculator
 import com.example.tts.neck.NeckLiveState
 import com.example.tts.stretch.Stretch
@@ -101,6 +102,9 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.blockNeck).setOnClickListener { startActivity(Intent(this, NeckActivity::class.java)) }
         findViewById<View>(R.id.blockSit).setOnClickListener { startActivity(Intent(this, SittingActivity::class.java)) }
+        findViewById<View>(R.id.rowCalibNotice).setOnClickListener {
+            startActivity(Intent(this, NeckCollectActivity::class.java))
+        }
         findViewById<View>(R.id.rowPersonalize).setOnClickListener {
             startActivity(Intent(this, PersonalizeActivity::class.java))
         }
@@ -174,6 +178,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshUi() {
+        findViewById<View>(R.id.rowCalibNotice).visibility =
+            if (NeckCollectActivity.isCalibrated(this)) View.GONE else View.VISIBLE
         val enabled = Stretch.isEnabled(this)
         val running = NeckLiveState.running
 

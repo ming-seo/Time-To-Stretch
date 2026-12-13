@@ -36,6 +36,7 @@ import com.example.tts.stretch.catalog.Side
 import com.example.tts.stretch.catalog.StretchCatalog
 import com.example.tts.stretch.pose.Joint
 import com.example.tts.stretch.pose.JointPoint
+import com.example.tts.stretch.routine.PersonalRoutine
 import com.example.tts.stretch.routine.RoutinePhase
 import com.example.tts.stretch.routine.RoutineSession
 import com.example.tts.stretch.routine.RoutineStatus
@@ -118,7 +119,19 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         setTitle(if (kind == StretchKind.NECK) R.string.stretch_screen_title else R.string.stretch_body_title)
 
         catalog = StretchCatalog.load(this)
-        routine = catalog.routines.first { it.id == if (kind == StretchKind.NECK) NECK_ROUTINE else BODY_ROUTINE }
+        // The user's intensity, without moves that use a body part they marked as hard to move (Settings).
+        routine = PersonalRoutine.routine(
+            catalog,
+            catalog.routines.first { it.id == if (kind == StretchKind.NECK) NECK_ROUTINE else BODY_ROUTINE },
+            if (kind == StretchKind.NECK) Category.NECK else Category.FULL_BODY,
+            Personalization.intensity(this),
+            Personalization.hardParts(this),
+        )
+        if (!testMode && routine.items.isEmpty()) {
+            Toast.makeText(this, R.string.stretch_no_moves, Toast.LENGTH_LONG).show()
+            finish()
+            return
+        }
         session = newSession()
 
         previewView = findViewById(R.id.previewView)
@@ -299,7 +312,10 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private fun onPain() {
         val step = lastStatus?.step ?: return
         session.skip()
-        if (!testMode) Stretch.recordPainSkip(this, step.exerciseId)
+        if (!testMode) {
+            Stretch.recordPainSkip(this, step.exerciseId)
+            Personalization.recordPainSkip(this, PainSkip(System.currentTimeMillis(), step.exerciseId, step.side, kind))
+        }
         Log.d(TAG, "pain skip ${step.exerciseId}/${step.side}")
         Toast.makeText(this, R.string.stretch_pain_skipped, Toast.LENGTH_SHORT).show()
     }

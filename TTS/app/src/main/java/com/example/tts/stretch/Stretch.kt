@@ -90,6 +90,8 @@ object Stretch {
         prefs.edit { putLong(KEY_LAST_EVAL_AT, now) }
         Log.d(TAG, "D_n=%.2f D_s=%.2f".format(dn, ds))
 
+        // Quiet hours (Settings): send nothing now; the debts stay, so the reminder comes on the first check after.
+        if (Personalization.isQuietNow(context)) return
         if (dn >= THRESHOLD_N && now - prefs.getLong(KEY_LAST_NECK_NOTIFIED_AT, 0L) >= COOLDOWN_MS) {
             notifyStretch(context, StretchKind.NECK)
             prefs.edit { putLong(KEY_LAST_NECK_NOTIFIED_AT, now) }
@@ -288,8 +290,8 @@ object Stretch {
      */
     const val THRESHOLD_N = 20.0
 
-    /** D_s grows 1/min while STILL: a light walking break every 30 min (Dempsey et al. 2016). */
-    const val THRESHOLD_S = 30.0
+    /** D_s grows 1/min while STILL: a full-body stretch after about an hour of sitting (user setting). */
+    const val THRESHOLD_S = 60.0
 
     /** Per reminder type, so a neck reminder does not hold back a sitting one. */
     private const val COOLDOWN_MS = 30 * 60_000L

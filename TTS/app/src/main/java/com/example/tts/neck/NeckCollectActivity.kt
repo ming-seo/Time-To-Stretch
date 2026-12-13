@@ -7,9 +7,12 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.util.Size
+import android.content.pm.ApplicationInfo
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -28,6 +31,7 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import com.example.tts.R
+import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetector
@@ -38,13 +42,28 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
-/** Mode C data collection screen: front camera face landmarks + phone tilt, recorded to frame CSV. */
+/**
+ * Neck angle calibration, opened from Settings: step 1 registers the user's face model (mode C, 9 poses with the head
+ * against a wall), step 2 fits g() (phone tilt → neck angle, 5 tilts × 2). The panel tells the user in plain words what
+ * to do and which way to move the phone. Debug builds also show raw face/pose values and can record frames to CSV.
+ */
 class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
 
     private lateinit var previewView: PreviewView
     private lateinit var overlayView: KeypointOverlayView
     private lateinit var tvFeatures: TextView
+    private lateinit var tvStepTitle: TextView
+    private lateinit var tvInstruction: TextView
+    private lateinit var tvHint: TextView
+    private lateinit var progressCalib: LinearProgressIndicator
+    private lateinit var tvReading: TextView
+    private lateinit var cardStatus: View
+    private lateinit var tvStatusC: TextView
+    private lateinit var tvStatusG: TextView
+    private var debug = false
     private lateinit var btnRecord: Button
     private lateinit var sensorManager: SensorManager
 
@@ -95,9 +114,18 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_neck_collect)
         setTitle(R.string.collect_title)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         previewView = findViewById(R.id.previewView)
         overlayView = findViewById(R.id.overlayView)
         tvFeatures = findViewById(R.id.tvFeatures)
+        tvStepTitle = findViewById(R.id.tvStepTitle)
+        tvInstruction = findViewById(R.id.tvInstruction)
+        tvHint = findViewById(R.id.tvHint)
+        progressCalib = findViewById(R.id.progressCalib)
+        tvReading = findViewById(R.id.tvReading)
+        cardStatus = findViewById(R.id.cardStatus)
+        tvStatusC = findViewById(R.id.tvStatusC)
+        tvStatusG = findViewById(R.id.tvStatusG)
         btnRecord = findViewById(R.id.btnRecord)
         sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
 
@@ -108,12 +136,53 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         btnCalibrateG = findViewById(R.id.btnCalibrateG)
         btnCalibrateG.setOnClickListener { if (calibrationG == null) startCalibrationG() else stopCalibrationG(getString(R.string.calib_g_canceled)) }
         arrayFocal = CameraIntrinsics.frontArrayFocal(this)
+        debug = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        if (debug) {
+            btnRecord.visibility = View.VISIBLE
+            tvFeatures.visibility = View.VISIBLE
+        }
+        showIdle()
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             startCamera()
         } else {
             cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
         }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
+    }
+
+    /** Not calibrating: what is needed, which step is done, and both start buttons. */
+    private fun showIdle() {
+        val cDone = faceModel != null
+        val gDone = NeckMapping.load(getSharedPreferences(PREFS, MODE_PRIVATE)).n >= GCalibration.TARGETS_DEG.size * GCalibration.ROUNDS
+        tvStepTitle.setText(R.string.calib_intro_title)
+        tvInstruction.setText(if (cDone && gDone) R.string.calib_intro_done else R.string.calib_intro)
+        tvStatusC.setText(if (cDone) R.string.calib_status_done else R.string.calib_status_needed)
+        tvStatusG.setText(if (gDone) R.string.calib_status_done else R.string.calib_status_needed)
+        tvHint.visibility = View.GONE
+        progressCalib.visibility = View.GONE
+        tvReading.visibility = View.GONE
+        cardStatus.visibility = View.VISIBLE
+        btnCalibrateC.visibility = View.VISIBLE
+        btnCalibrateG.visibility = View.VISIBLE
+        btnCalibrateC.setText(if (cDone) R.string.calib_c_redo else R.string.calib_c_start)
+        btnCalibrateG.setText(if (gDone) R.string.calib_g_redo else R.string.calib_g_start)
+    }
+
+    /** A step is running: only its stop button, the hint and progress. */
+    private fun showRunning(stop: Button, other: Button, reading: Boolean) {
+        cardStatus.visibility = View.GONE
+        other.visibility = View.GONE
+        stop.setText(R.string.calib_cancel)
+        tvHint.visibility = View.VISIBLE
+        tvHint.text = ""
+        progressCalib.visibility = View.VISIBLE
+        progressCalib.setProgressCompat(0, false)
+        tvReading.visibility = if (reading) View.VISIBLE else View.GONE
     }
 
     override fun onResume() {
@@ -173,12 +242,12 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
             return
         }
         calibrationC = ModeCCalibration()
-        btnCalibrateC.setText(R.string.calib_cancel)
+        showRunning(btnCalibrateC, btnCalibrateG, reading = false)
     }
 
     private fun stopCalibrationC(message: String?) {
         calibrationC = null
-        btnCalibrateC.setText(R.string.calib_c)
+        showIdle()
         message?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
     }
 
@@ -213,36 +282,104 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         ModeCCalibration.writeCsv(NeckCsvLogger.logDir(this), name, cal.results, rec, alphaRef, f)
         if (!rec.ok) {
             val worst = rec.viewRms.indices.maxBy { rec.viewRms[it] }
-            Toast.makeText(
-                this,
-                getString(R.string.mode_c_failed, getString(cal.results[worst].step.label), fmtD(rec.viewRms[worst])),
-                Toast.LENGTH_LONG,
-            ).show()
+            Log.i(TAG, "mode C failed: ${cal.results[worst].step} reprojection ${fmtD(rec.viewRms[worst])} px")
+            Toast.makeText(this, R.string.mode_c_failed, Toast.LENGTH_LONG).show()
             return
         }
         val model = FaceModel(rec.points, alphaRef, rec.reprojRms)
         model.save(getSharedPreferences(PREFS, MODE_PRIVATE))
         faceModel = model
         lastPose = null
-        Toast.makeText(this, getString(R.string.mode_c_saved, fmtD(rec.reprojRms)), Toast.LENGTH_LONG).show()
+        Log.i(TAG, "mode C saved, reprojection ${fmtD(rec.reprojRms)} px")
+        showIdle()
+        Toast.makeText(this, R.string.mode_c_saved, Toast.LENGTH_LONG).show()
     }
 
-    /** Guidance for the current mode C calibration step; null when not calibrating. */
-    private fun calibrationCText(gravity: FloatArray?, rotation: DoubleArray?): String? {
-        val cal = calibrationC ?: return null
+    /**
+     * Step 1 guidance: (hint, on target). The face must be fully detected and centered; the front step needs the phone
+     * upright, the others need the face angle (from the phone's rotation since the front step) at the step's target.
+     * Step names say where the phone goes (design doc §4.3), so a pitch above the target means "move it up" and a yaw
+     * above the target means "move it left".
+     */
+    private fun guideC(cal: ModeCCalibration, face: FaceFeatures?, w: Int, h: Int, gravity: FloatArray?, rotation: DoubleArray?): Pair<String, Boolean> {
+        val tol = ModeCCalibration.ANGLE_TOLERANCE_DEG
         val step = cal.step
-        val now = if (step == CalibrationStep.FRONT) {
-            getString(R.string.calib_c_now_tilt, gravity?.let { fmtD(TiltCalculator.tiltDegrees(it[0], it[1], it[2])) } ?: "-")
-        } else {
-            val label = rotation?.let { cal.label(it) }
-            getString(
-                R.string.calib_c_now_face,
-                label?.let { fmtD(it.first) } ?: "-", label?.let { fmtD(it.second) } ?: "-", fmtD(step.pitch), fmtD(step.yaw),
-            )
+        // The target and current angle are always shown (they come from the phone's sensors, not the camera).
+        // Up/down steps show the vertical angle, left/right steps the horizontal one (step names: negative = up / left).
+        val tilt = gravity?.let { TiltCalculator.tiltDegrees(it[0], it[1], it[2]) }
+        val label = if (step == CalibrationStep.FRONT) null else rotation?.let { cal.label(it) }
+        val now = when {
+            step == CalibrationStep.FRONT -> tilt?.let { getString(R.string.angle_tilt, deg(abs(it))) }
+            label == null -> null
+            step.yaw == 0.0 -> direction(label.first, R.string.angle_up, R.string.angle_down)
+            else -> direction(label.second, R.string.angle_left, R.string.angle_right)
         }
-        return getString(R.string.calib_c_header, cal.results.size + 1, CalibrationStep.entries.size, getString(step.label)) + "\n" +
-            getString(R.string.calib_c_instruction) + "\n" +
-            getString(R.string.calib_c_progress, now, cal.collectedFrames)
+        val target = if (step == CalibrationStep.FRONT) getString(R.string.angle_tilt, "0") else getString(step.label)
+        val angles = "\n" + getString(R.string.hint_target_now, target, now ?: "-")
+
+        val center = face?.center
+        if (face == null || center == null || face.modeCLandmarks().any { it == null }) return getString(R.string.hint_face_none) + angles to false
+        if (abs(center.x - w / 2.0) > ModeCCalibration.CENTER_TOLERANCE * w || abs(center.y - h / 2.0) > ModeCCalibration.CENTER_TOLERANCE * h) {
+            return getString(R.string.hint_face_center) + angles to false
+        }
+        if (step == CalibrationStep.FRONT) {
+            return if (tilt == null || abs(tilt) > tol) getString(R.string.hint_upright) + angles to false
+            else getString(R.string.hint_hold) + angles to true
+        }
+        val (pitch, yaw) = label ?: return getString(R.string.hint_face_none) + angles to false
+        val dp = pitch - step.pitch
+        val dy = yaw - step.yaw
+        return when {
+            abs(dp) <= tol && abs(dy) <= tol -> getString(R.string.hint_hold) + angles to true
+            abs(dp) >= abs(dy) -> getString(if (dp > 0) R.string.hint_move_up else R.string.hint_move_down) + angles to false
+            else -> getString(if (dy > 0) R.string.hint_move_left else R.string.hint_move_right) + angles to false
+        }
+    }
+
+    /** "위 12°" / "아래 3°" style text for a face angle whose negative side is [negative] (up or left). */
+    private fun direction(angle: Double, negative: Int, positive: Int): String =
+        getString(if (angle < 0) negative else positive, deg(abs(angle)))
+
+    private fun deg(v: Double): String = v.roundToInt().toString()
+
+    /** Step 2 guidance: tilt the phone to the target while the face stays visible; between rounds put it down once. */
+    private fun guideG(cal: GCalibration, gravity: FloatArray?, pose: FacePose?): Pair<String, Boolean> {
+        val step = cal.step
+        val target = step.targetDeg.roundToInt()
+        val tilt = gravity?.let { TiltCalculator.tiltDegrees(it[0], it[1], it[2]) } ?: return getString(R.string.hint_face_none) to false
+        val now = tilt.roundToInt()
+        return when {
+            step.round > 1 && cal.results.size == GCalibration.TARGETS_DEG.size && cal.collectedFrames == 0 &&
+                abs(tilt - step.targetDeg) > GCalibration.TILT_TOLERANCE_DEG -> getString(R.string.calib_g_lower) to false
+            tilt < step.targetDeg - GCalibration.TILT_TOLERANCE_DEG -> getString(R.string.hint_tilt_more, target, now) to false
+            tilt > step.targetDeg + GCalibration.TILT_TOLERANCE_DEG -> getString(R.string.hint_tilt_less, target, now) to false
+            pose == null -> getString(R.string.hint_face_none) to false
+            else -> getString(R.string.hint_read) to true
+        }
+    }
+
+    /** Fills the panel for the running step. */
+    private fun showGuide(face: FaceFeatures?, w: Int, h: Int, gravity: FloatArray?, rotation: DoubleArray?, pose: FacePose?) {
+        val c = calibrationC
+        val g = calibrationG
+        val (title, guide, progress) = when {
+            c != null -> Triple(
+                getString(R.string.calib_c_header, c.results.size + 1, CalibrationStep.entries.size, getString(c.step.label)),
+                guideC(c, face, w, h, gravity, rotation),
+                c.results.size * 100 / CalibrationStep.entries.size,
+            )
+            g != null -> Triple(
+                getString(R.string.calib_g_header, g.results.size + 1, g.steps.size),
+                guideG(g, gravity, pose),
+                g.results.size * 100 / g.steps.size,
+            )
+            else -> return
+        }
+        tvStepTitle.text = title
+        tvInstruction.setText(if (c != null) R.string.calib_c_instruction else R.string.calib_g_instruction)
+        tvHint.text = guide.first
+        tvHint.setTextColor(ContextCompat.getColor(this, if (guide.second) R.color.green else R.color.orange))
+        progressCalib.setProgressCompat(progress, true)
     }
 
     private fun startCalibrationG() {
@@ -257,12 +394,12 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
             return
         }
         calibrationG = GCalibration()
-        btnCalibrateG.setText(R.string.calib_cancel)
+        showRunning(btnCalibrateG, btnCalibrateC, reading = true)
     }
 
     private fun stopCalibrationG(message: String?) {
         calibrationG = null
-        btnCalibrateG.setText(R.string.calib_g)
+        showIdle()
         message?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
     }
 
@@ -274,15 +411,16 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
             GCalibration.Status.TIMEOUT -> {
                 val r = cal.lastRejects!!
                 val text = if (r.onTarget == 0) {
-                    getString(R.string.calib_g_tilt_hint, fmtD(cal.step.targetDeg), fmtD(GCalibration.TILT_TOLERANCE_DEG))
+                    getString(R.string.calib_g_tilt_hint, cal.step.targetDeg.roundToInt())
                 } else {
-                    getString(R.string.calib_g_rejects, fmtD(cal.step.targetDeg), r.onTarget, r.noFace, r.highRms)
+                    Log.i(TAG, "g step ${cal.step.targetDeg}: on target ${r.onTarget}, no face ${r.noFace}, high rms ${r.highRms}")
+                    getString(R.string.calib_g_rejects)
                 }
                 Toast.makeText(this, text, Toast.LENGTH_LONG).show()
             }
             GCalibration.Status.STEP_DONE -> {
                 val last = cal.results.last()
-                Toast.makeText(this, getString(R.string.calib_g_step_done, fmtD(last.step.targetDeg), fmtD(last.thetaC)), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.calib_g_step_done, last.step.targetDeg.roundToInt()), Toast.LENGTH_SHORT).show()
             }
             GCalibration.Status.ALL_DONE -> finishCalibrationG(cal)
             else -> Unit
@@ -297,32 +435,9 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         prefs.edit().putString(NeckSensingService.KEY_G_SOURCE, NeckSensingService.G_SOURCE_MODE_C).apply()
         val name = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
         GCalibration.writeCsv(NeckCsvLogger.logDir(this), name, cal.results, mapping)
-        Toast.makeText(
-            this,
-            getString(
-                R.string.g_saved,
-                mapping.slope?.let { fmtD(it) } ?: "-",
-                mapping.intercept?.let { fmtD(it) } ?: "-",
-                mapping.residualStd?.let { fmtD(it) } ?: "-",
-            ),
-            Toast.LENGTH_LONG,
-        ).show()
-    }
-
-    /** Guidance for the current g() calibration step; null when not calibrating. */
-    private fun calibrationGText(gravity: FloatArray?): String? {
-        val cal = calibrationG ?: return null
-        val step = cal.step
-        val index = cal.results.size
-        val lower = if (step.round > 1 && index == GCalibration.TARGETS_DEG.size && cal.collectedFrames == 0) {
-            "\n" + getString(R.string.calib_g_lower)
-        } else {
-            ""
-        }
-        val tilt = gravity?.let { fmtD(TiltCalculator.tiltDegrees(it[0], it[1], it[2])) } ?: "-"
-        return getString(R.string.calib_g_header, index + 1, cal.steps.size, fmtD(step.targetDeg)) + lower + "\n" +
-            getString(R.string.calib_g_instruction) + "\n" +
-            getString(R.string.calib_g_progress, tilt, cal.collectedFrames) + "\n\n" + getString(R.string.reading_text)
+        Log.i(TAG, "g saved: slope ${mapping.slope} intercept ${mapping.intercept} residual ${mapping.residualStd}")
+        showIdle()
+        Toast.makeText(this, R.string.g_saved, Toast.LENGTH_LONG).show()
     }
 
     private fun PointF.toXY() = doubleArrayOf(x.toDouble(), y.toDouble())
@@ -397,8 +512,8 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
                 val pose = estimateModeC(tsMs, face, uprightWidth, uprightHeight)
                 val neckC = pose?.let { p -> gravity?.let { modeCFlexion(p, it) } }
                 updateCalibrationG(tsMs, gravity, pose, neckC)
-                val guide = calibrationCText(gravity, deviceRotation) ?: calibrationGText(gravity)
-                showFeatures(face, uprightWidth, uprightHeight, guide, pose, neckC)
+                showGuide(face, uprightWidth, uprightHeight, gravity, deviceRotation, pose)
+                showFeatures(face, uprightWidth, uprightHeight, pose, neckC)
                 recordFrame(tsMs, uprightWidth, uprightHeight, gravity, face, pose, neckC)
             }
             .addOnCompleteListener { imageProxy.close() }
@@ -461,7 +576,6 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         face: FaceFeatures?,
         imageWidth: Int,
         imageHeight: Int,
-        calibrationCText: String?,
         pose: FacePose?,
         neckC: Double?,
     ) {
@@ -475,7 +589,8 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
         } else {
             getString(R.string.face_angles, fmt(face.pitch), fmt(face.yaw), fmt(face.roll))
         }
-        tvFeatures.text = (calibrationCText?.let { it + "\n" } ?: "") + faceText +
+        if (!debug) return
+        tvFeatures.text = faceText +
             "\n" + getString(
                 R.string.mode_c_line,
                 when {
@@ -497,6 +612,13 @@ class NeckCollectActivity : AppCompatActivity(), SensorEventListener {
     companion object {
         private const val TAG = "NeckCollectActivity"
         private const val PREFS = ModeBFeatures.PREFS
+
+        /** Both calibration steps done (face registered, phone angles mapped): neck angles can be measured. */
+        fun isCalibrated(context: Context): Boolean {
+            val prefs = context.getSharedPreferences(PREFS, MODE_PRIVATE)
+            return FaceModel.load(prefs) != null &&
+                NeckMapping.load(prefs).n >= GCalibration.TARGETS_DEG.size * GCalibration.ROUNDS
+        }
         /** A mode C pose newer than this (ms) starts the next frame's PnP. */
         private const val POSE_REUSE_MS = 500L
     }
