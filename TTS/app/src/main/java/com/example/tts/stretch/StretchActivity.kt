@@ -119,13 +119,15 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         setTitle(if (kind == StretchKind.NECK) R.string.stretch_screen_title else R.string.stretch_body_title)
 
         catalog = StretchCatalog.load(this)
-        // The user's intensity, without moves that use a body part they marked as hard to move (Settings).
+        // The moves the user chose (Settings), at their intensity, with moves using a body part they marked as hard
+        // to move swapped for similar ones.
         routine = PersonalRoutine.routine(
             catalog,
-            catalog.routines.first { it.id == if (kind == StretchKind.NECK) NECK_ROUTINE else BODY_ROUTINE },
-            if (kind == StretchKind.NECK) Category.NECK else Category.FULL_BODY,
+            baseRoutine(catalog, kind),
+            categoryOf(kind),
             Personalization.intensity(this),
             Personalization.hardParts(this),
+            Personalization.moves(this, kind),
         )
         if (!testMode && routine.items.isEmpty()) {
             Toast.makeText(this, R.string.stretch_no_moves, Toast.LENGTH_LONG).show()
@@ -428,6 +430,12 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         private const val EXTRA_KIND = "kind"
         private const val NECK_ROUTINE = "neck_sitting"
         private const val BODY_ROUTINE = "full_body_standing"
+
+        /** The basic routine of [kind]: its posture and default moves. */
+        fun baseRoutine(catalog: StretchCatalog, kind: StretchKind) =
+            catalog.routines.first { it.id == if (kind == StretchKind.NECK) NECK_ROUTINE else BODY_ROUTINE }
+
+        fun categoryOf(kind: StretchKind) = if (kind == StretchKind.NECK) Category.NECK else Category.FULL_BODY
         private const val MIN_LIKELIHOOD = 0.4f
         private const val FIGURE_FLIP_MS = 900L
         private const val LOG_INTERVAL_MS = 1000L

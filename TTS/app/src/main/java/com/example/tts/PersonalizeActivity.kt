@@ -8,6 +8,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.tts.neck.NeckCollectActivity
 import com.example.tts.stretch.Personalization
+import com.example.tts.stretch.StretchKind
 import com.example.tts.stretch.catalog.Intensity
 import com.example.tts.stretch.routine.HardPart
 
@@ -28,6 +29,8 @@ class PersonalizeActivity : AppCompatActivity() {
         // Neck angle calibration (Hanbi's data-collection screen): each user registers their own head model and g().
         findViewById<View>(R.id.rowCalibrate).setOnClickListener { startActivity(Intent(this, NeckCollectActivity::class.java)) }
         findViewById<View>(R.id.rowIntensity).setOnClickListener { chooseIntensity() }
+        findViewById<View>(R.id.rowNeckRoutine).setOnClickListener { startActivity(RoutineEditActivity.intent(this, StretchKind.NECK)) }
+        findViewById<View>(R.id.rowBodyRoutine).setOnClickListener { startActivity(RoutineEditActivity.intent(this, StretchKind.BODY)) }
         findViewById<View>(R.id.rowHardParts).setOnClickListener { chooseHardParts() }
         findViewById<View>(R.id.rowPainLog).setOnClickListener { startActivity(Intent(this, PainLogActivity::class.java)) }
         findViewById<View>(R.id.rowQuiet).setOnClickListener { startActivity(Intent(this, QuietHoursActivity::class.java)) }
@@ -41,6 +44,8 @@ class PersonalizeActivity : AppCompatActivity() {
     private fun refresh() {
         findViewById<TextView>(R.id.tvLanguage).text = languageName(AppLanguage.current(this))
         findViewById<TextView>(R.id.tvIntensity).text = Labels.intensity(this, Personalization.intensity(this))
+        findViewById<TextView>(R.id.tvNeckRoutine).text = movesText(StretchKind.NECK)
+        findViewById<TextView>(R.id.tvBodyRoutine).text = movesText(StretchKind.BODY)
         val parts = Personalization.hardParts(this)
         findViewById<TextView>(R.id.tvHardParts).text =
             if (parts.isEmpty()) getString(R.string.none) else HardPart.entries.filter { it in parts }.joinToString(", ") { Labels.part(this, it) }
@@ -48,6 +53,10 @@ class PersonalizeActivity : AppCompatActivity() {
         val days = Personalization.quietWindows(this).size
         findViewById<TextView>(R.id.tvQuiet).text = if (days == 0) getString(R.string.none) else getString(R.string.quiet_days, days)
     }
+
+    /** "Basic" until the user changes it, then how many moves they chose. */
+    private fun movesText(kind: StretchKind): String =
+        Personalization.moves(this, kind)?.let { getString(R.string.routine_count, it.size) } ?: getString(R.string.routine_basic)
 
     /** Each language is named in itself, so it can be found whichever language the app is in now. */
     private fun languageName(tag: String): String =

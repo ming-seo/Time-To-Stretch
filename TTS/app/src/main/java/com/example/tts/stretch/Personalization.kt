@@ -31,6 +31,15 @@ object Personalization {
     fun setHardParts(context: Context, parts: Set<HardPart>) =
         prefs(context).edit { putStringSet(KEY_HARD_PARTS, parts.map { it.name }.toSet()) }
 
+    /** Moves the user chose for [kind]'s sessions (exercise ids, in order); null = the basic routine's. */
+    fun moves(context: Context, kind: StretchKind): List<String>? =
+        prefs(context).getString(KEY_MOVES_PREFIX + kind.name, null)?.split(",")?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() }
+
+    /** [ids] null goes back to the basic routine. */
+    fun setMoves(context: Context, kind: StretchKind, ids: List<String>?) = prefs(context).edit {
+        if (ids == null) remove(KEY_MOVES_PREFIX + kind.name) else putString(KEY_MOVES_PREFIX + kind.name, ids.joinToString(","))
+    }
+
     /** Do-not-disturb ranges per weekday, each day's in start order; days without any are left out. */
     fun quietWindows(context: Context): Map<DayOfWeek, List<QuietWindow>> {
         val prefs = prefs(context)
@@ -90,6 +99,7 @@ object Personalization {
     private const val KEY_INTENSITY = "intensity"
     private const val KEY_HARD_PARTS = "hard_parts"
     private const val KEY_QUIET_PREFIX = "quiet_"
+    private const val KEY_MOVES_PREFIX = "moves_"
     private const val KEY_PAIN_LOG = "pain_log"
     private const val MAX_PAIN_LOG = 200
 }

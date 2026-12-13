@@ -140,7 +140,7 @@
                     android:layout_marginStart="16dp" />
 
                 <LinearLayout
-                    android:id="@+id/rowHardParts"
+                    android:id="@+id/rowNeckRoutine"
                     style="@style/Widget.TTS.Row.Tappable"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
@@ -150,10 +150,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="@string/personalize_avoid" />
+                        android:text="@string/routine_neck" />
 
                     <TextView
-                        android:id="@+id/tvHardParts"
+                        android:id="@+id/tvNeckRoutine"
                         style="@style/Text.TTS.Value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -161,6 +161,79 @@
                         android:layout_marginEnd="6dp"
                         android:ellipsize="end"
                         android:maxWidth="180dp"
+                        android:maxLines="1" />
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View
+                    style="@style/Widget.TTS.Separator"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="16dp" />
+
+                <LinearLayout
+                    android:id="@+id/rowBodyRoutine"
+                    style="@style/Widget.TTS.Row.Tappable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/routine_body" />
+
+                    <TextView
+                        android:id="@+id/tvBodyRoutine"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="6dp"
+                        android:ellipsize="end"
+                        android:maxWidth="180dp"
+                        android:maxLines="1" />
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <View
+                    style="@style/Widget.TTS.Separator"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="16dp" />
+
+                <LinearLayout
+                    android:id="@+id/rowHardParts"
+                    style="@style/Widget.TTS.Row.Tappable"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
+                        android:text="@string/personalize_avoid" />
+
+                    <TextView
+                        android:id="@+id/tvHardParts"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:gravity="end"
                         android:maxLines="1" />
 
                     <ImageView

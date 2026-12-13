@@ -755,8 +755,8 @@
   {
    "id": "c05",
    "name": {
-    "ko": "목 천천히 돌리기",
-    "en": "Slow neck circles"
+    "ko": "목 돌리기",
+    "en": "Neck circles"
    },
    "type": "DYNAMIC",
    "sided": false,
@@ -1012,8 +1012,8 @@
   {
    "id": "c07",
    "name": {
-    "ko": "어깨에 손 얹고 팔꿈치로 원 그리기",
-    "en": "Elbow circles with hands on shoulders"
+    "ko": "어깨 돌리기",
+    "en": "Shoulder circles"
    },
    "type": "DYNAMIC",
    "sided": false,
@@ -1390,8 +1390,8 @@
   {
    "id": "c09",
    "name": {
-    "ko": "팔 머리 뒤로 접어 팔꿈치 당기기",
-    "en": "Overhead elbow pull"
+    "ko": "팔꿈치 당기기",
+    "en": "Elbow pull"
    },
    "type": "STATIC",
    "sided": true,
@@ -1779,8 +1779,8 @@
   {
    "id": "c11",
    "name": {
-    "ko": "팔 직각으로 들고 뒤로 당기기",
-    "en": "Arms at right angles, pull back"
+    "ko": "가슴 펴기",
+    "en": "Chest opener"
    },
    "type": "STATIC",
    "sided": false,
@@ -3749,8 +3749,8 @@
   {
    "id": "c23",
    "name": {
-    "ko": "허리 손으로 받치고 뒤로 젖히기",
-    "en": "Hands on the lower back, lean back"
+    "ko": "허리 뒤로 젖히기",
+    "en": "Lower back bend"
    },
    "type": "STATIC",
    "sided": false,
@@ -3914,8 +3914,8 @@
   {
    "id": "c24",
    "name": {
-    "ko": "무릎 살짝 굽히고 허리 원 그리기",
-    "en": "Hip circles"
+    "ko": "허리 돌리기",
+    "en": "Waist circles"
    },
    "type": "DYNAMIC",
    "sided": false,
@@ -4246,7 +4246,7 @@
   {
    "id": "c28",
    "name": {
-    "ko": "다리 교차하고 상체 숙이기",
+    "ko": "다리 교차하고 허리 숙이기",
     "en": "Crossed-leg forward bend"
    },
    "type": "STATIC",
@@ -4418,8 +4418,8 @@
   {
    "id": "c29",
    "name": {
-    "ko": "등 뒤 깍지 끼고 허리 숙이기",
-    "en": "Hands clasped behind, forward bend"
+    "ko": "깍지 끼고 허리 숙이기",
+    "en": "Clasped-hands forward bend"
    },
    "type": "STATIC",
    "sided": false,
@@ -4588,8 +4588,8 @@
   {
    "id": "c30",
    "name": {
-    "ko": "무릎 가슴 쪽으로 당기기",
-    "en": "Knee to chest"
+    "ko": "무릎 앞으로 당기기",
+    "en": "Knee pull"
    },
    "type": "STATIC",
    "sided": true,
@@ -4820,8 +4820,8 @@
   {
    "id": "c31",
    "name": {
-    "ko": "발등 잡아 엉덩이 쪽으로 당기기",
-    "en": "Standing front-thigh pull"
+    "ko": "발등 잡아 뒤로 당기기",
+    "en": "Foot pull back"
    },
    "type": "STATIC",
    "sided": true,
@@ -5020,8 +5020,8 @@
   {
    "id": "c36",
    "name": {
-    "ko": "다리 넓게 벌리고 어깨 밀어 넣으며 비틀기",
-    "en": "Wide stance shoulder-in twist"
+    "ko": "어깨 눌러주기",
+    "en": "Shoulder push"
    },
    "type": "STATIC",
    "sided": true,
@@ -5254,8 +5254,8 @@
   {
    "id": "c37",
    "name": {
-    "ko": "팔 앞으로 뻗고 무릎 굽혔다 펴기",
-    "en": "Arms-forward knee bends"
+    "ko": "팔 뻗고 무릎 굽혔다 펴기",
+    "en": "Arms-out knee bends"
    },
    "type": "DYNAMIC",
    "sided": false,

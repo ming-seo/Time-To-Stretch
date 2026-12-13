@@ -52,6 +52,10 @@
             android:label="@string/personalize_title" />
 
         <activity
+            android:name=".RoutineEditActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".QuietHoursActivity"
             android:exported="false"
             android:label="@string/personalize_quiet" />

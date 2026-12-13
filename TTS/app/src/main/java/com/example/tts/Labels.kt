@@ -13,7 +13,6 @@ object Labels {
             HardPart.NECK -> R.string.part_neck
             HardPart.RIGHT_SHOULDER -> R.string.part_right_shoulder
             HardPart.LEFT_SHOULDER -> R.string.part_left_shoulder
-            HardPart.UPPER_BACK -> R.string.part_upper_back
             HardPart.LOWER_BACK -> R.string.part_lower_back
             HardPart.RIGHT_ARM -> R.string.part_right_arm
             HardPart.LEFT_ARM -> R.string.part_left_arm

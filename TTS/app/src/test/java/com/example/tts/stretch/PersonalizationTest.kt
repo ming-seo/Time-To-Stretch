@@ -33,7 +33,6 @@ class PersonalizationTest {
     fun `moves using a hard-to-move part are left out`() {
         val r = PersonalRoutine.routine(catalog, body, Category.FULL_BODY, Intensity.MEDIUM, setOf(HardPart.RIGHT_KNEE))
         assertTrue(r.items.isNotEmpty())
-        assertTrue(r.items.size < body.items.size)
         r.items.forEach { assertTrue(HardPart.RIGHT_KNEE !in PersonalRoutine.parts(catalog.exercise(it.exerciseId)!!, it.intensity, it.side)) }
     }
 
@@ -57,17 +56,38 @@ class PersonalizationTest {
     }
 
     @Test
-    fun `when every move is left out other moves of the category fill in`() {
+    fun `a move left out is swapped for a doable move of the same stretch`() {
         val parts = setOf(HardPart.RIGHT_SHOULDER, HardPart.LEFT_SHOULDER)
         val r = PersonalRoutine.routine(catalog, neck, Category.NECK, Intensity.LOW, parts)
         assertTrue(r.items.isNotEmpty())
-        assertTrue(r.items.map { it.exerciseId }.toSet().size <= PersonalRoutine.MAX_FALLBACK_MOVES)
+        val choosable = PersonalRoutine.choosable(catalog, neck, Category.NECK).map { it.id }
         r.items.forEach {
             val e = catalog.exercise(it.exerciseId)!!
-            assertTrue(Category.NECK in AppStretchConfig.categories(e))
-            assertTrue(e.id !in AppStretchConfig.UNUSED)
+            assertTrue(e.id in choosable)
             assertTrue(PersonalRoutine.parts(e, it.intensity, it.side).none { p -> p in parts })
         }
+        // No move twice.
+        assertEquals(r.items.size, r.items.map { it.exerciseId to it.side }.toSet().size)
+    }
+
+    @Test
+    fun `swaps keep the number of moves when enough are doable`() {
+        val r = PersonalRoutine.routine(catalog, body, Category.FULL_BODY, Intensity.MEDIUM, setOf(HardPart.RIGHT_KNEE, HardPart.LEFT_KNEE))
+        assertEquals(PersonalRoutine.defaultMoves(body).size, r.items.map { it.exerciseId }.distinct().size)
+    }
+
+    @Test
+    fun `the user's chosen moves are what the session does`() {
+        val r = PersonalRoutine.routine(catalog, neck, Category.NECK, Intensity.MEDIUM, emptySet(), listOf("c04", "c09"))
+        assertEquals(listOf("c04" to null, "c09" to Side.RIGHT, "c09" to Side.LEFT), r.items.map { it.exerciseId to it.side })
+        assertEquals(neck.posture, r.posture)
+    }
+
+    @Test
+    fun `choosable moves include the basic routine's`() {
+        val ids = PersonalRoutine.choosable(catalog, neck, Category.NECK).map { it.id }
+        assertTrue(PersonalRoutine.defaultMoves(neck).all { it in ids })
+        assertTrue(ids.none { it in AppStretchConfig.UNUSED })
     }
 
     @Test
