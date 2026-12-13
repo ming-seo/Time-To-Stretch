@@ -17,4 +17,7 @@ object NeckLiveState {
     var lastNeck: NeckEstimate? = null
     /** The mode B collection screen holds the front camera; the service skips its camera bursts meanwhile. */
     var collectScreenOpen = false
+
+    /** The neck angle to show as "now": the last minute's estimate, else the last camera measurement; null while off. */
+    fun currentNeckDeg(): Double? = if (!running) null else lastNeck?.deg ?: frameThetaC
 }

@@ -21,7 +21,6 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
@@ -37,8 +36,7 @@ import com.example.tts.stretch.StretchActivity
 import com.example.tts.stretch.StretchKind
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import java.text.SimpleDateFormat
-import java.util.Locale
+import kotlin.math.roundToInt
 
 /** Setup and status home. Monitoring itself runs in NeckSensingService, independent of this screen. */
 class MainActivity : AppCompatActivity() {
@@ -51,11 +49,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvSitTotal: TextView
     private lateinit var progressSit: LinearProgressIndicator
     private lateinit var switchMonitoring: SwitchCompat
-    private lateinit var tvNeckDebt: TextView
-    private lateinit var tvSitDebt: TextView
-    private lateinit var tvSitState: TextView
-    private lateinit var tvLastEval: TextView
-    private lateinit var tvLog: TextView
+    private lateinit var tvNeckUntil: TextView
+    private lateinit var tvSitUntil: TextView
     private lateinit var btnStretchNeck: MaterialButton
     private lateinit var btnStretchBody: MaterialButton
 
@@ -90,21 +85,13 @@ class MainActivity : AppCompatActivity() {
         tracker = SedentaryTracker(this)
         statusDot = findViewById(R.id.statusDot)
         tvStatus = findViewById(R.id.tvStatus)
-        tvNeckTotal = findViewById(R.id.tvNeckTotal)
+        tvNeckTotal = findViewById(R.id.tvNeckValue)
+        tvNeckUntil = findViewById(R.id.tvNeckUntil)
         progressNeck = findViewById(R.id.progressNeck)
-        tvSitTotal = findViewById(R.id.tvSitTotal)
+        tvSitTotal = findViewById(R.id.tvSitValue)
+        tvSitUntil = findViewById(R.id.tvSitUntil)
         progressSit = findViewById(R.id.progressSit)
         switchMonitoring = findViewById(R.id.switchMonitoring)
-        tvNeckDebt = findViewById(R.id.tvNeckDebt)
-        tvSitDebt = findViewById(R.id.tvSitDebt)
-        tvSitState = findViewById(R.id.tvSitState)
-        tvLastEval = findViewById(R.id.tvLastEval)
-        tvLog = findViewById(R.id.tvLog)
-
-        findViewById<TextView>(R.id.tvNeckThreshold).text = "/ %.0f".format(Stretch.THRESHOLD_N)
-        findViewById<TextView>(R.id.tvSitThreshold).text = "/ %.0f".format(Stretch.THRESHOLD_S)
-        findViewById<TextView>(R.id.tvTotalCaption).text =
-            getString(R.string.main_total_caption, Stretch.THRESHOLD_N.toInt(), Stretch.THRESHOLD_S.toInt())
         switchMonitoring.setOnCheckedChangeListener { _, checked ->
             if (syncingSwitch) return@setOnCheckedChangeListener
             if (checked) turnOn() else {
@@ -112,23 +99,22 @@ class MainActivity : AppCompatActivity() {
                 refreshUi()
             }
         }
-        findViewById<View>(R.id.rowOpenNeck).setOnClickListener {
-            startActivity(Intent(this, NeckActivity::class.java))
+        findViewById<View>(R.id.blockNeck).setOnClickListener { startActivity(Intent(this, NeckActivity::class.java)) }
+        findViewById<View>(R.id.blockSit).setOnClickListener { startActivity(Intent(this, SittingActivity::class.java)) }
+        findViewById<View>(R.id.rowPersonalize).setOnClickListener {
+            startActivity(Intent(this, PersonalizeActivity::class.java))
         }
-        findViewById<View>(R.id.btnLanguage).setOnClickListener { AppLanguage.toggle(this) }
         btnStretchNeck = findViewById(R.id.btnStretchNeck)
         btnStretchBody = findViewById(R.id.btnStretchBody)
         btnStretchNeck.setOnClickListener { startActivity(StretchActivity.intent(this, StretchKind.NECK)) }
         btnStretchBody.setOnClickListener { startActivity(StretchActivity.intent(this, StretchKind.BODY)) }
-        // Debug builds only: long-press opens the stretch test screen (every catalog move, skippable, criteria shown).
+        // Debug builds only: long-press a stretch button for the test screen (every move, skippable, criteria shown).
         if (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
             btnStretchNeck.setOnLongClickListener { startActivity(StretchActivity.testIntent(this, StretchKind.NECK)); true }
             btnStretchBody.setOnLongClickListener { startActivity(StretchActivity.testIntent(this, StretchKind.BODY)); true }
-        }
-        findViewById<View>(R.id.rowResetDebts).setOnClickListener { confirmResetDebts() }
-        findViewById<View>(R.id.btnClearLog).setOnClickListener {
-            tracker.clearLog()
-            refreshUi()
+            // Long-press the neck or sitting block to get that reminder now, without waiting for the debt to build up.
+            findViewById<View>(R.id.blockNeck).setOnLongClickListener { Stretch.sendTestReminder(this, StretchKind.NECK); true }
+            findViewById<View>(R.id.blockSit).setOnLongClickListener { Stretch.sendTestReminder(this, StretchKind.BODY); true }
         }
     }
 
@@ -187,23 +173,6 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
-    private fun confirmResetDebts() {
-        val dialog = AlertDialog.Builder(this)
-            .setTitle(R.string.reset_d_title)
-            .setMessage(R.string.reset_d_message)
-            .setPositiveButton(R.string.reset) { _, _ -> resetDebts() }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(this, R.color.red))
-    }
-
-    private fun resetDebts() {
-        Stretch.resetDebtsSafely(this) {
-            Toast.makeText(this, R.string.reset_d_done, Toast.LENGTH_SHORT).show()
-            refreshUi()
-        }
-    }
-
     private fun refreshUi() {
         val enabled = Stretch.isEnabled(this)
         val running = NeckLiveState.running
@@ -230,62 +199,46 @@ class MainActivity : AppCompatActivity() {
         val dn = getSharedPreferences(NeckDebtCalculator.PREFS, MODE_PRIVATE)
             .getFloat(NeckDebtCalculator.KEY_DEBT, 0f).toDouble()
         val ds = tracker.getDebt()
-        showProgress(dn, Stretch.THRESHOLD_N, tvNeckTotal, progressNeck)
-        showProgress(ds, Stretch.THRESHOLD_S, tvSitTotal, progressSit)
+        // The big numbers are what people understand (neck angle now, minutes sat); the debt toward the reminder
+        // is the bar and the small line under it.
+        val neckDeg = NeckLiveState.currentNeckDeg()
+        tvNeckTotal.text = neckDeg?.let { getString(R.string.degrees, it.roundToInt()) } ?: "-"
+        // No angle while the phone is down or not in use: say so, so the dash doesn't look broken.
+        tvNeckUntil.text = Stretch.neckUntilText(this, dn).let {
+            if (neckDeg == null && running) getString(R.string.neck_angle_waiting) + " · " + it else it
+        }
+        showProgress(dn, Stretch.THRESHOLD_N, progressNeck)
+        tvSitTotal.text = getString(R.string.minutes, Stretch.sittingMinutes(ds))
+        tvSitUntil.text = Stretch.sittingUntilText(this, ds)
+        showProgress(ds, Stretch.THRESHOLD_S, progressSit)
         val neckFirst = Stretch.recommendedKind(this) == StretchKind.NECK
         emphasize(btnStretchNeck, neckFirst)
         emphasize(btnStretchBody, !neckFirst)
-
-        tvNeckDebt.text = ONE_DECIMAL.format(dn)
-        tvSitDebt.text = ONE_DECIMAL.format(ds)
-        tvSitState.text = when {
-            !tracker.isMonitoring() -> getString(R.string.tracking_off)
-            tracker.isStill() -> getString(R.string.sit_still)
-            else -> getString(R.string.sit_moving)
-        }
-        tvLastEval.text = Stretch.lastEvalAt(this).takeIf { it > 0 }
-            ?.let { getString(R.string.last_eval, TIME_FORMAT.format(it)) } ?: getString(R.string.not_calculated)
-
-        tvLog.text = tracker.getLog().lines().filter { it.isNotBlank() }
-            .joinToString("\n") { describeLogLine(it) }
-            .ifBlank { getString(R.string.no_records) }
     }
 
-    /** One debt toward its own reminder threshold: value, bar, and orange once it is near. */
-    private fun showProgress(debt: Double, threshold: Double, value: TextView, bar: LinearProgressIndicator) {
+    /** Bar toward the reminder: green while far, orange from halfway, red once it is near. */
+    private fun showProgress(debt: Double, threshold: Double, bar: LinearProgressIndicator) {
         val fraction = (debt / threshold).coerceIn(0.0, 1.0)
-        value.text = ONE_DECIMAL.format(debt)
         bar.setProgressCompat((fraction * bar.max).toInt(), false)
-        bar.setIndicatorColor(
-            ContextCompat.getColor(this, if (fraction >= WARN_FRACTION) R.color.orange else R.color.tint)
-        )
+        val color = when {
+            fraction >= RED_FRACTION -> R.color.red
+            fraction >= ORANGE_FRACTION -> R.color.orange
+            else -> R.color.green_dot
+        }
+        bar.setIndicatorColor(ContextCompat.getColor(this, color))
     }
 
-    /** Filled for the suggested stretch, tinted for the other (one main action per screen). */
+    /** Monochrome: solid label color for the suggested stretch, light gray for the other (one main action per screen). */
     private fun emphasize(button: MaterialButton, primary: Boolean) {
         button.backgroundTintList = ColorStateList.valueOf(
-            ContextCompat.getColor(this, if (primary) R.color.tint else R.color.tint_fill)
+            ContextCompat.getColor(this, if (primary) R.color.label else R.color.track)
         )
-        button.setTextColor(ContextCompat.getColor(this, if (primary) R.color.on_tint else R.color.tint_ink))
-    }
-
-    /** Stored lines look like "STILL ENTER @ 18:59:33"; show them in plain words. */
-    private fun describeLogLine(line: String): String {
-        val (event, time) = line.split(" @ ").let { it[0] to it.getOrElse(1) { "" } }
-        val label = LOG_LABELS[event]?.let { getString(it) } ?: event
-        return if (time.isEmpty()) label else "$time   $label"
+        button.setTextColor(ContextCompat.getColor(this, if (primary) R.color.secondary_grouped_bg else R.color.label))
     }
 
     companion object {
         private const val REFRESH_INTERVAL_MS = 1000L
-        private const val WARN_FRACTION = 0.8
-        private const val ONE_DECIMAL = "%.1f"
-        private val TIME_FORMAT = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-        private val LOG_LABELS = mapOf(
-            "STILL ENTER" to R.string.log_still_enter,
-            "STILL EXIT" to R.string.log_still_exit,
-            "WALKING ENTER" to R.string.log_walking_enter,
-            "RUNNING ENTER" to R.string.log_running_enter,
-        )
+        private const val ORANGE_FRACTION = 0.5
+        private const val RED_FRACTION = 0.8
     }
 }

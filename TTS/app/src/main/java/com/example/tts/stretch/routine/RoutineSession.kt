@@ -175,6 +175,16 @@ class RoutineSession(
         return status(joints, visible = true, measure = m)
     }
 
+    /** Moves skipped with the pain button, in order. */
+    val skipped = mutableListOf<RoutineStep>()
+
+    /** The pain button: drop the current step and go on to the next (or finish). Ignored outside a step. */
+    fun skip() {
+        if (phase != RoutinePhase.STEP) return
+        skipped += steps[stepIndex]
+        advance()
+    }
+
     /** Debug test screen: start step [index] over, keeping the baseline (or still taking it). */
     fun jumpTo(index: Int) {
         stepIndex = index.coerceIn(0, (steps.size - 1).coerceAtLeast(0))

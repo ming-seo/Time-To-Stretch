@@ -42,6 +42,16 @@
             android:label="@string/neck_title" />
 
         <activity
+            android:name=".SittingActivity"
+            android:exported="false"
+            android:label="@string/sit_title" />
+
+        <activity
+            android:name=".PersonalizeActivity"
+            android:exported="false"
+            android:label="@string/personalize_title" />
+
+        <activity
             android:name=".neck.NeckCollectActivity"
             android:exported="false"
             android:label="@string/collect_title"

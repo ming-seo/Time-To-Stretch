@@ -2,69 +2,90 @@
     <string name="app_name">TTS</string>
 
     <!-- Common -->
-    <string name="neck_tilt">Neck tilt</string>
+    <string name="neck_tilt">Neck angle</string>
     <string name="sitting_time">Sitting time</string>
-    <string name="tracking_off">Tracking off</string>
     <string name="no_records">No records yet</string>
-    <string name="not_calculated">Not calculated yet</string>
     <string name="cancel">Cancel</string>
 
     <!-- Main screen -->
-    <string name="language_toggle">한국어</string>
-    <string name="main_title">Time to Stretch</string>
+    <string name="main_title">Time To Stretch</string>
     <string name="status_off">Off</string>
     <string name="status_off_detail">Turn on tracking below</string>
     <string name="status_tracking">Tracking</string>
     <string name="status_tracking_detail">Continues when the app is closed</string>
     <string name="status_starting">Starting…</string>
-    <string name="main_until_reminder">Until stretch reminder</string>
-    <string name="main_total_caption">You\'ll get a separate reminder when neck tilt reaches %1$d or sitting time reaches %2$d</string>
     <string name="main_section_tracking">Tracking</string>
-    <string name="main_background_tracking">Background tracking</string>
-    <string name="main_tracking_footer">Your phone keeps tracking neck tilt and sitting time even when the app is closed.</string>
-    <string name="main_section_debt">Current debt</string>
-    <string name="sit_still">Still</string>
-    <string name="sit_moving">Moving</string>
-    <string name="last_eval">Last calculated %1$s · Updates every minute</string>
-    <string name="main_neck_debug">Neck angle debug</string>
-    <string name="reset_d">Reset D</string>
-    <string name="reset_d_title">Reset D?</string>
-    <string name="reset_d_message">Neck tilt and sitting strain will be set to 0. Your good-posture baseline and calibration data are kept.</string>
-    <string name="reset">Reset</string>
-    <string name="reset_d_done">D has been reset</string>
+    <string name="main_background_tracking">Posture tracking</string>
+    <string name="neck_tracking_off">Posture tracking is off. Turn it on from the home screen.</string>
+    <string name="neck_tracking_starting">Tracking is starting. Values will appear shortly.</string>
+    <string name="neck_section_now">Now</string>
+    <string name="neck_row_angle">Neck angle</string>
+    <string name="neck_row_tilt">Phone tilt</string>
+    <string name="neck_row_screen">Looking at screen</string>
+    <string name="neck_section_minute">Every minute</string>
+    <string name="neck_row_last_minute">Last minute</string>
+    <string name="neck_row_load">Next reminder</string>
+    <string name="neck_none">-</string>
+    <string name="neck_state_bent">Head down</string>
+    <string name="neck_state_upright">Good posture</string>
+    <string name="neck_state_not_in_use">Not in use</string>
+    <string name="neck_state_static">Phone put down</string>
+    <string name="neck_state_lying">Lying down</string>
+    <string name="degrees">%1$d°</string>
+    <string name="minutes">%1$d min</string>
+    <string name="until_percent">%1$d%% to reminder</string>
+    <string name="until_minutes">%1$d min to reminder</string>
+    <string name="until_now">Time to stretch</string>
+    <string name="neck_angle_waiting">Measured while you hold and use the phone</string>
+    <string name="main_section_personal">Settings</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_calibrate">Neck angle calibration</string>
+    <string name="language_ko">한국어</string>
+    <string name="language_en">English</string>
+    <string name="main_personalize">Personalization &amp; settings</string>
+    <string name="sit_title">Sitting Time</string>
+    <string name="sit_row_state">Status</string>
+    <string name="sit_row_until">Next reminder</string>
+    <string name="sit_state_off">Tracking off</string>
+    <string name="sit_state_still">Still</string>
+    <string name="sit_state_moving">Moving</string>
+    <string name="personalize_title">Personalization &amp; Settings</string>
+    <string name="personalize_soon">Coming soon</string>
+    <string name="personalize_section_stretch">Stretches</string>
+    <string name="personalize_intensity">Stretch intensity</string>
+    <string name="personalize_avoid">Body parts to avoid</string>
+    <string name="personalize_skipped">Moves skipped for pain</string>
+    <string name="personalize_section_reminder">Reminders</string>
+    <string name="personalize_neck_threshold">Neck stretch reminder</string>
+    <string name="personalize_sit_threshold">Full-body stretch reminder</string>
+    <string name="personalize_quiet">Quiet hours</string>
     <string name="main_activity_log">Activity log</string>
     <string name="clear">Clear</string>
-    <string name="permission_missing">Permissions required for tracking are missing</string>
+    <string name="permission_missing">Allow the permissions to start tracking</string>
     <string name="log_still_enter">Became still</string>
-    <string name="log_still_exit">Stopped being still</string>
+    <string name="log_still_exit">Started moving</string>
     <string name="log_walking_enter">Started walking</string>
     <string name="log_running_enter">Started running</string>
 
     <!-- Notifications -->
     <string name="channel_stretch">Stretch reminders</string>
-    <string name="stretch_title">Time to stretch</string>
     <string name="stretch_reason_neck">You\'ve had your head down for a while</string>
     <string name="stretch_reason_sit">You\'ve been sitting for a while</string>
+    <string name="stretch_title_neck">Time for a neck stretch</string>
+    <string name="stretch_title_body">Time for a full-body stretch</string>
+    <string name="stretch_reminder_text">%1$s. Tap to stretch with the camera.</string>
+    <string name="stretch_reminder_start">Start stretch</string>
     <string name="channel_tracking">Posture tracking</string>
-    <string name="tracking_notification_title">Tracking posture</string>
-    <string name="tracking_notification_text">Recording phone tilt</string>
+    <string name="tracking_notification_title">Checking your posture</string>
+    <string name="tracking_notification_text">Watching neck angle and sitting time</string>
 
     <!-- Neck angle debug screen -->
-    <string name="neck_title">Neck Angle</string>
-    <string name="neck_phone_tilt">Phone tilt θ: %1$s</string>
-    <string name="neck_theta_c">Neck angle θ_C: %1$s</string>
-    <string name="neck_screen_in_use">Screen in use: %1$s</string>
+    <string name="neck_title">My Neck Posture</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
-    <string name="neck_last_cycle">Last 60 s: CATA %1$s · Valid windows %2$d/%3$d · State %4$s</string>
-    <string name="neck_last_cycle_none">Last 60 s: -</string>
-    <string name="neck_angle">Neck angle %1$s</string>
-    <string name="neck_log">Log: %1$s</string>
     <string name="age_sec">%1$d s ago</string>
     <string name="age_min_sec">%1$d min %2$d s ago</string>
-    <string name="sample_none">No measurement</string>
-    <string name="sample_ok">Measurement OK (θ_C %1$s°)</string>
-    <string name="sample_fail">Measurement failed (%1$s)</string>
 
     <!-- Posture data collection screen -->
     <string name="collect_title">Posture Data Collection</string>
@@ -140,7 +161,9 @@
     <string name="stretch_hold">Good, hold it</string>
     <string name="stretch_more">A little more · %1$d%% of the target</string>
     <string name="stretch_done_title">Stretch complete</string>
-    <string name="stretch_done_hint_neck">Neck tilt strain is back to 0.</string>
-    <string name="stretch_done_hint_body">Sitting strain is back to 0.</string>
+    <string name="stretch_done_hint_neck">Your neck reminder has been reset.</string>
+    <string name="stretch_done_hint_body">Sitting time is back to 0 min.</string>
+    <string name="stretch_pain">It hurts · skip this move</string>
+    <string name="stretch_pain_skipped">Skipped. Don\'t push through pain.</string>
     <string name="stretch_close">Done</string>
 </resources>

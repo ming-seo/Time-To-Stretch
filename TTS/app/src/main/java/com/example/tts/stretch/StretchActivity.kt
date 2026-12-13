@@ -74,6 +74,7 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private lateinit var tvFeedback: TextView
     private lateinit var progressHold: LinearProgressIndicator
     private lateinit var btnClose: MaterialButton
+    private lateinit var btnPain: MaterialButton
 
     /** Debug test screen: every catalog move of one category, free to skip, with the judge's criteria spelled out. */
     private var testMode = false
@@ -131,6 +132,8 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         progressHold = findViewById(R.id.progressHold)
         btnClose = findViewById(R.id.btnClose)
         btnClose.setOnClickListener { finish() }
+        btnPain = findViewById(R.id.btnPain)
+        btnPain.setOnClickListener { onPain() }
         if (testMode) setUpTestControls()
 
         // The phone sits on a desk or stand an arm's length or more away: keep the key text readable from there.
@@ -289,6 +292,18 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         )
     }
 
+    /**
+     * "It hurts": skip the move now and go on; the routine still counts as done at the end. Each skip is recorded
+     * per move (not on the test screen) so later personalization can leave out moves that keep hurting.
+     */
+    private fun onPain() {
+        val step = lastStatus?.step ?: return
+        session.skip()
+        if (!testMode) Stretch.recordPainSkip(this, step.exerciseId)
+        Log.d(TAG, "pain skip ${step.exerciseId}/${step.side}")
+        Toast.makeText(this, R.string.stretch_pain_skipped, Toast.LENGTH_SHORT).show()
+    }
+
     private fun complete() {
         completed = true
         Stretch.onStretchCompleted(this, kind) {
@@ -299,6 +314,7 @@ class StretchActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun render(s: RoutineStatus) {
+        btnPain.visibility = if (s.phase == RoutinePhase.STEP) View.VISIBLE else View.GONE
         progressHold.setProgressCompat((s.progress * progressHold.max).toInt(), true)
         progressHold.setIndicatorColor(ContextCompat.getColor(this, if (s.inPose) R.color.green_dot else R.color.tint))
         tvFeedback.setTextColor(ContextCompat.getColor(this, if (s.inPose) R.color.green else R.color.secondary_label))

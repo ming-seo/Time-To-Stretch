@@ -1,16 +1,18 @@
 package com.example.tts.neck
 
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.widget.Button
+import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.tts.R
-import java.util.Locale
+import com.example.tts.stretch.Stretch
 
-/** Debug screen for mode A: shows the latest values, cycle state and D_n (sensing is turned on from the home screen). */
+/**
+ * "My neck posture": what the background sensing reads right now and over the last minute, in plain words, and how
+ * close the neck reminder is. Calibration (NeckCollectActivity) is opened from Settings.
+ */
 class NeckActivity : AppCompatActivity() {
 
     private lateinit var tvTilt: TextView
@@ -18,7 +20,7 @@ class NeckActivity : AppCompatActivity() {
     private lateinit var tvScreenInUse: TextView
     private lateinit var tvLastCycle: TextView
     private lateinit var tvDebt: TextView
-    private lateinit var tvLogDir: TextView
+    private lateinit var tvOff: TextView
 
     private val refreshHandler = Handler(Looper.getMainLooper())
     private val refreshRunnable = object : Runnable {
@@ -32,17 +34,14 @@ class NeckActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_neck)
         setTitle(R.string.neck_title)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         tvTilt = findViewById(R.id.tvTilt)
         tvThetaC = findViewById(R.id.tvThetaC)
         tvScreenInUse = findViewById(R.id.tvScreenInUse)
         tvLastCycle = findViewById(R.id.tvLastCycle)
         tvDebt = findViewById(R.id.tvDebt)
-        tvLogDir = findViewById(R.id.tvLogDir)
-
-        findViewById<Button>(R.id.btnOpenCollect).setOnClickListener {
-            startActivity(Intent(this, NeckCollectActivity::class.java))
-        }
+        tvOff = findViewById(R.id.tvOff)
     }
 
     override fun onResume() {
@@ -57,42 +56,32 @@ class NeckActivity : AppCompatActivity() {
 
     private fun refreshUi() {
         val state = NeckLiveState
-        tvTilt.text = getString(R.string.neck_phone_tilt, state.currentTilt?.let { fmt(it) + "°" } ?: "-")
-        tvThetaC.text = getString(R.string.neck_theta_c, state.frameThetaC?.let { fmt(it) + "°" + ageText(state.frameThetaCMs) } ?: "-")
-        tvScreenInUse.text = getString(
-            R.string.neck_screen_in_use,
-            if (!state.running) "-" else getString(if (state.screenInUse) R.string.yes else R.string.no),
-        )
-        tvLastCycle.text = state.lastCycle?.let {
-            getString(
-                R.string.neck_last_cycle,
-                it.cata?.let { c -> fmt(c) + "°" } ?: "-", it.validWindowCount, it.windowCount, state.lastState ?: "-",
-            ) +
-                "\n" + sampleText(state.lastCycleSample) +
-                "\n" + getString(
-                    R.string.neck_angle,
-                    state.lastNeck?.let { n -> fmt(n.deg) + "° (${n.source})" } ?: if (it.cata != null) "- (CATA)" else "-",
-                )
-        } ?: getString(R.string.neck_last_cycle_none)
+        val dash = getString(R.string.neck_none)
+        tvOff.visibility = if (state.running) View.GONE else View.VISIBLE
+        tvOff.setText(if (Stretch.isEnabled(this)) R.string.neck_tracking_starting else R.string.neck_tracking_off)
+        tvThetaC.text = state.currentNeckDeg()?.let { deg(it) } ?: dash
+        tvTilt.text = state.currentTilt?.let { deg(it) } ?: dash
+        tvScreenInUse.text = if (!state.running) dash else getString(if (state.screenInUse) R.string.yes else R.string.no)
+        tvLastCycle.text = state.lastState?.let { getString(stateLabel(it)) } ?: dash
         val debt = getSharedPreferences(NeckDebtCalculator.PREFS, MODE_PRIVATE).getFloat(NeckDebtCalculator.KEY_DEBT, 0f)
-        tvDebt.text = "D_n: " + String.format(Locale.US, "%.2f", debt)
-        tvLogDir.text = getString(R.string.neck_log, state.logDir ?: "-")
+        tvDebt.text = Stretch.neckUntilText(this, debt.toDouble())
     }
 
-    private fun fmt(v: Double): String = String.format(Locale.US, "%.1f", v)
-
-    /** Empty while the frame is fresh (a burst is running), otherwise how long ago it was measured. */
-    private fun ageText(timeMs: Long): String {
-        val ageSec = (System.currentTimeMillis() - timeMs) / 1000
-        return if (ageSec < 2) "" else if (ageSec < 60) " (" + getString(R.string.age_sec, ageSec) + ")"
-        else " (" + getString(R.string.age_min_sec, ageSec / 60, ageSec % 60) + ")"
+    private fun stateLabel(s: NeckState): Int = when (s) {
+        NeckState.BENT -> R.string.neck_state_bent
+        NeckState.UPRIGHT -> R.string.neck_state_upright
+        NeckState.NOT_IN_USE -> R.string.neck_state_not_in_use
+        NeckState.STATIC_DEVICE -> R.string.neck_state_static
+        NeckState.SUPINE_LIKE, NeckState.SIDE_LYING_LIKE -> R.string.neck_state_lying
     }
 
-    private fun sampleText(sample: FaceSample?): String = when {
-        sample == null -> getString(R.string.sample_none)
-        sample.ok -> getString(R.string.sample_ok, fmt(sample.neckDeg!!))
-        else -> getString(R.string.sample_fail, sample.failReason)
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
     }
+
+    private fun deg(v: Double): String = "%.0f°".format(v)
+
 
     companion object {
         private const val REFRESH_MS = 1000L

@@ -165,6 +165,20 @@
         android:accessibilityLiveRegion="polite"
         android:minLines="1" />
 
+    <!-- Pain: skip this move and go on (shown while a move is running). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnPain"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minHeight="56dp"
+        android:text="@string/stretch_pain"
+        android:textColor="@color/red"
+        android:textSize="17sp"
+        android:visibility="gone"
+        app:strokeColor="@color/red" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnClose"
         android:layout_width="match_parent"

@@ -334,4 +334,17 @@ class RoutineSessionTest {
         assertTrue("c01" in neck)
         assertTrue(strong.none { it.exerciseId == "c01" })
     }
+
+    @Test
+    fun painSkipMovesOnAndFinishesTheRoutine() {
+        val s = session(hold("c02", Side.RIGHT), hold("c02", Side.LEFT))
+        s.skip() // still taking the baseline: ignored
+        s.feed(2_100, person())
+        assertEquals(0, s.feed(100, person()).stepIndex)
+        s.skip()
+        assertEquals(1, s.feed(100, person()).stepIndex)
+        s.skip()
+        assertEquals(RoutinePhase.DONE, s.feed(100, person()).phase)
+        assertEquals(listOf(Side.RIGHT, Side.LEFT), s.skipped.map { it.side })
+    }
 }

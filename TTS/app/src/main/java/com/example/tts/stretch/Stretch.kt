@@ -25,6 +25,8 @@ import com.google.android.gms.location.ActivityRecognition
 import com.google.android.gms.location.ActivityTransition
 import com.google.android.gms.location.ActivityTransitionRequest
 import com.google.android.gms.location.DetectedActivity
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /**
  * Glue between the two detectors: NeckSensingService is the single background engine, and calls
@@ -89,11 +91,11 @@ object Stretch {
         Log.d(TAG, "D_n=%.2f D_s=%.2f".format(dn, ds))
 
         if (dn >= THRESHOLD_N && now - prefs.getLong(KEY_LAST_NECK_NOTIFIED_AT, 0L) >= COOLDOWN_MS) {
-            notifyStretch(context, R.string.stretch_reason_neck, "D_n", dn, THRESHOLD_N, NECK_NOTIFICATION_ID, StretchKind.NECK)
+            notifyStretch(context, StretchKind.NECK)
             prefs.edit { putLong(KEY_LAST_NECK_NOTIFIED_AT, now) }
         }
         if (ds >= THRESHOLD_S && now - prefs.getLong(KEY_LAST_SIT_NOTIFIED_AT, 0L) >= COOLDOWN_MS) {
-            notifyStretch(context, R.string.stretch_reason_sit, "D_s", ds, THRESHOLD_S, SIT_NOTIFICATION_ID, StretchKind.BODY)
+            notifyStretch(context, StretchKind.BODY)
             prefs.edit { putLong(KEY_LAST_SIT_NOTIFIED_AT, now) }
         }
     }
@@ -146,6 +148,20 @@ object Stretch {
      * Neck debt is relieved by neck stretches and sitting debt by moving the whole body: suggest the one whose debt
      * is closer to its own reminder threshold.
      */
+    /** How far D_n is toward its reminder, 0–100 (shown next to the neck angle as "n% to reminder"). */
+    fun neckPercent(dn: Double): Int = (dn / THRESHOLD_N * 100).roundToInt().coerceIn(0, 100)
+
+    fun neckUntilText(context: Context, dn: Double): String =
+        if (dn >= THRESHOLD_N) context.getString(R.string.until_now) else context.getString(R.string.until_percent, neckPercent(dn))
+
+    /** D_s grows 1/min while still, so it reads directly as sitting minutes. */
+    fun sittingMinutes(ds: Double): Int = ds.toInt()
+
+    fun sittingUntilText(context: Context, ds: Double): String {
+        val left = ceil(THRESHOLD_S - ds).toInt()
+        return if (left <= 0) context.getString(R.string.until_now) else context.getString(R.string.until_minutes, left)
+    }
+
     fun recommendedKind(context: Context): StretchKind {
         val dn = context.getSharedPreferences(NeckDebtCalculator.PREFS, Context.MODE_PRIVATE)
             .getFloat(NeckDebtCalculator.KEY_DEBT, 0f).toDouble()
@@ -160,6 +176,19 @@ object Stretch {
         prefs(context).edit { putLong(KEY_LAST_STRETCH_AT, System.currentTimeMillis()) }
         resetDebtsSafely(context, setOf(kind), onDone)
     }
+
+    /** One "it hurts" skip of [exerciseId], counted per move for later personalization (moves to leave out). */
+    fun recordPainSkip(context: Context, exerciseId: String) {
+        val key = KEY_PAIN_PREFIX + exerciseId
+        val prefs = prefs(context)
+        prefs.edit { putInt(key, prefs.getInt(key, 0) + 1) }
+    }
+
+    /** How many times each move was skipped for pain, by exercise id. */
+    fun painSkips(context: Context): Map<String, Int> = prefs(context).all
+        .filterKeys { it.startsWith(KEY_PAIN_PREFIX) }
+        .mapNotNull { (k, v) -> (v as? Int)?.let { k.removePrefix(KEY_PAIN_PREFIX) to it } }
+        .toMap()
 
     fun lastEvalAt(context: Context): Long = prefs(context).getLong(KEY_LAST_EVAL_AT, 0L)
 
@@ -193,15 +222,14 @@ object Stretch {
         PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     )
 
-    private fun notifyStretch(
-        context: Context,
-        reasonRes: Int,
-        label: String,
-        debt: Double,
-        threshold: Double,
-        notificationId: Int,
-        kind: StretchKind,
-    ) {
+    /** Debug builds only: send [kind]'s reminder now, to check what it looks like and where tapping it goes. */
+    fun sendTestReminder(context: Context, kind: StretchKind) = notifyStretch(context, kind)
+
+    /**
+     * The reminder for [kind]: neck (D_n over [THRESHOLD_N]) opens the neck routine, sitting (D_s over [THRESHOLD_S])
+     * the full-body one. It pops up (high importance) since a reminder nobody sees pays back no debt.
+     */
+    private fun notifyStretch(context: Context, kind: StretchKind) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
@@ -209,20 +237,27 @@ object Stretch {
 
         val localized = AppLanguage.wrap(context)
         val manager = context.getSystemService(NotificationManager::class.java)
+        // Importance can't be raised on an existing channel, so the pop-up reminders use a new one.
+        manager.deleteNotificationChannel(OLD_CHANNEL_ID)
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, localized.getString(R.string.channel_stretch), NotificationManager.IMPORTANCE_DEFAULT)
+            NotificationChannel(CHANNEL_ID, localized.getString(R.string.channel_stretch), NotificationManager.IMPORTANCE_HIGH)
         )
+        val neck = kind == StretchKind.NECK
+        val notificationId = if (neck) NECK_NOTIFICATION_ID else SIT_NOTIFICATION_ID
         // Tapping opens the matching camera stretch; one request code per reminder so the two intents stay distinct.
         val open = PendingIntent.getActivity(
             context, notificationId, StretchActivity.intent(context, kind),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val reason = localized.getString(reasonRes)
+        val reason = localized.getString(if (neck) R.string.stretch_reason_neck else R.string.stretch_reason_sit)
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_dialog_alert)
-            .setContentTitle(localized.getString(R.string.stretch_title))
-            .setContentText("$reason ($label = %.1f / %.0f)".format(debt, threshold))
+            .setContentTitle(localized.getString(if (neck) R.string.stretch_title_neck else R.string.stretch_title_body))
+            .setContentText(localized.getString(R.string.stretch_reminder_text, reason))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(open)
+            .addAction(0, localized.getString(R.string.stretch_reminder_start), open)
             .setAutoCancel(true)
             .build()
         manager.notify(notificationId, notification)
@@ -238,8 +273,10 @@ object Stretch {
     private const val KEY_LAST_NECK_NOTIFIED_AT = "last_neck_notified_at"
     private const val KEY_LAST_SIT_NOTIFIED_AT = "last_sit_notified_at"
     private const val KEY_LAST_STRETCH_AT = "last_stretch_at"
+    private const val KEY_PAIN_PREFIX = "pain_skip_"
     private const val RESET_WAIT_MS = 3000L
-    private const val CHANNEL_ID = "stretch_reminder"
+    private const val OLD_CHANNEL_ID = "stretch_reminder"
+    private const val CHANNEL_ID = "stretch_reminder_popup"
     private const val NECK_NOTIFICATION_ID = 3001
     private const val SIT_NOTIFICATION_ID = 3002
     private const val TRANSITION_REQUEST_CODE = 1001

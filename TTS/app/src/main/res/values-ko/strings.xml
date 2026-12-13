@@ -1,69 +1,90 @@
 <resources>
 
     <!-- Common -->
-    <string name="neck_tilt">목 기울기</string>
+    <string name="neck_tilt">목 각도</string>
     <string name="sitting_time">앉은 시간</string>
-    <string name="tracking_off">측정 꺼짐</string>
     <string name="no_records">아직 기록이 없어요</string>
-    <string name="not_calculated">아직 계산하지 않았어요</string>
     <string name="cancel">취소</string>
 
     <!-- Main screen -->
-    <string name="language_toggle">English</string>
-    <string name="main_title">자세 관리</string>
+    <string name="main_title">Time To Stretch</string>
     <string name="status_off">꺼짐</string>
     <string name="status_off_detail">아래에서 측정을 켜 주세요</string>
     <string name="status_tracking">측정 중</string>
     <string name="status_tracking_detail">앱을 닫아도 계속 잽니다</string>
     <string name="status_starting">시작 중…</string>
-    <string name="main_until_reminder">스트레칭 알림까지</string>
-    <string name="main_total_caption">목 기울기가 %1$d, 앉은 시간이 %2$d이 되면 각각 알림이 와요</string>
     <string name="main_section_tracking">측정</string>
-    <string name="main_background_tracking">백그라운드 측정</string>
-    <string name="main_tracking_footer">앱을 닫아도 휴대폰이 목 기울기와 앉아 있는 시간을 계속 잽니다.</string>
-    <string name="main_section_debt">현재 부담</string>
-    <string name="sit_still">정지 중</string>
-    <string name="sit_moving">움직이는 중</string>
-    <string name="last_eval">마지막 계산 %1$s · 1분마다 갱신</string>
-    <string name="main_neck_debug">목 각도 디버그</string>
-    <string name="reset_d">D 값 초기화</string>
-    <string name="reset_d_title">D 값을 초기화할까요?</string>
-    <string name="reset_d_message">목 기울기와 앉은 시간 부담을 0으로 되돌립니다. 바른 자세 기준과 보정 데이터는 그대로 둡니다.</string>
-    <string name="reset">초기화</string>
-    <string name="reset_d_done">D 값을 초기화했습니다</string>
+    <string name="main_background_tracking">자세 측정</string>
+    <string name="neck_tracking_off">자세 측정이 꺼져 있어요. 메인 화면에서 켜 주세요.</string>
+    <string name="neck_tracking_starting">측정을 시작하는 중이에요. 잠시 후 값이 나타나요.</string>
+    <string name="neck_section_now">지금</string>
+    <string name="neck_row_angle">목 각도</string>
+    <string name="neck_row_tilt">휴대폰 기울기</string>
+    <string name="neck_row_screen">화면 보는 중</string>
+    <string name="neck_section_minute">1분마다</string>
+    <string name="neck_row_last_minute">지난 1분</string>
+    <string name="neck_row_load">다음 알림</string>
+    <string name="neck_none">-</string>
+    <string name="neck_state_bent">고개 숙임</string>
+    <string name="neck_state_upright">바른 자세</string>
+    <string name="neck_state_not_in_use">폰 안 씀</string>
+    <string name="neck_state_static">폰 내려놓음</string>
+    <string name="neck_state_lying">누워서 봄</string>
+    <string name="degrees">%1$d°</string>
+    <string name="minutes">%1$d분</string>
+    <string name="until_percent">알림까지 %1$d%%</string>
+    <string name="until_minutes">알림까지 %1$d분</string>
+    <string name="until_now">지금 스트레칭할 때예요</string>
+    <string name="neck_angle_waiting">목 각도는 폰을 들고 볼 때 재요</string>
+    <string name="main_section_personal">설정</string>
+    <string name="settings_section_general">일반</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_calibrate">목 각도 보정</string>
+    <string name="language_ko">한국어</string>
+    <string name="language_en">English</string>
+    <string name="main_personalize">개인화 및 설정</string>
+    <string name="sit_title">앉은 시간</string>
+    <string name="sit_row_state">상태</string>
+    <string name="sit_row_until">다음 알림</string>
+    <string name="sit_state_off">측정 꺼짐</string>
+    <string name="sit_state_still">가만히 있음</string>
+    <string name="sit_state_moving">움직이는 중</string>
+    <string name="personalize_title">개인화 및 설정</string>
+    <string name="personalize_soon">준비 중</string>
+    <string name="personalize_section_stretch">스트레칭</string>
+    <string name="personalize_intensity">스트레칭 강도</string>
+    <string name="personalize_avoid">피하고 싶은 부위</string>
+    <string name="personalize_skipped">아파서 건너뛴 동작</string>
+    <string name="personalize_section_reminder">알림</string>
+    <string name="personalize_neck_threshold">목 스트레칭 알림 기준</string>
+    <string name="personalize_sit_threshold">전신 스트레칭 알림 기준</string>
+    <string name="personalize_quiet">알림 받지 않는 시간</string>
     <string name="main_activity_log">활동 전환 기록</string>
     <string name="clear">지우기</string>
-    <string name="permission_missing">측정에 필요한 권한이 없습니다</string>
-    <string name="log_still_enter">정지 시작</string>
-    <string name="log_still_exit">정지 끝</string>
+    <string name="permission_missing">측정하려면 권한을 허용해 주세요</string>
+    <string name="log_still_enter">가만히 있기 시작</string>
+    <string name="log_still_exit">움직이기 시작</string>
     <string name="log_walking_enter">걷기 시작</string>
     <string name="log_running_enter">달리기 시작</string>
 
     <!-- Notifications -->
     <string name="channel_stretch">스트레칭 알림</string>
-    <string name="stretch_title">스트레칭할 시간이에요</string>
     <string name="stretch_reason_neck">목을 오래 숙이고 있었어요</string>
     <string name="stretch_reason_sit">오래 앉아 있었어요</string>
+    <string name="stretch_title_neck">목 스트레칭할 시간이에요</string>
+    <string name="stretch_title_body">전신 스트레칭할 시간이에요</string>
+    <string name="stretch_reminder_text">%1$s. 눌러서 카메라로 스트레칭해요.</string>
+    <string name="stretch_reminder_start">스트레칭 시작</string>
     <string name="channel_tracking">자세 측정</string>
-    <string name="tracking_notification_title">자세 측정 중</string>
-    <string name="tracking_notification_text">폰 기울기를 기록하고 있어요</string>
+    <string name="tracking_notification_title">자세를 살피고 있어요</string>
+    <string name="tracking_notification_text">목 각도와 앉은 시간을 확인하는 중이에요</string>
 
     <!-- Neck angle debug screen -->
-    <string name="neck_title">목 각도</string>
-    <string name="neck_phone_tilt">폰 기울기 θ: %1$s</string>
-    <string name="neck_theta_c">목 각도 θ_C: %1$s</string>
-    <string name="neck_screen_in_use">화면 사용 중: %1$s</string>
+    <string name="neck_title">내 목 자세</string>
     <string name="yes">예</string>
     <string name="no">아니오</string>
-    <string name="neck_last_cycle">마지막 60초: CATA %1$s · 유효 윈도우 %2$d/%3$d · 상태 %4$s</string>
-    <string name="neck_last_cycle_none">마지막 60초: -</string>
-    <string name="neck_angle">목 각도 %1$s</string>
-    <string name="neck_log">로그: %1$s</string>
     <string name="age_sec">%1$d초 전</string>
     <string name="age_min_sec">%1$d분 %2$d초 전</string>
-    <string name="sample_none">측정 없음</string>
-    <string name="sample_ok">측정 성공 (θ_C %1$s°)</string>
-    <string name="sample_fail">측정 실패 (%1$s)</string>
 
     <!-- Posture data collection screen -->
     <string name="collect_title">자세 데이터 수집</string>
@@ -139,7 +160,9 @@
     <string name="stretch_hold">좋아요, 그대로 유지하세요</string>
     <string name="stretch_more">조금 더 · 목표의 %1$d%%</string>
     <string name="stretch_done_title">스트레칭 완료</string>
-    <string name="stretch_done_hint_neck">목 기울기 부담을 0으로 되돌렸어요.</string>
-    <string name="stretch_done_hint_body">앉은 시간 부담을 0으로 되돌렸어요.</string>
+    <string name="stretch_done_hint_neck">목 알림까지 남은 정도를 처음으로 되돌렸어요.</string>
+    <string name="stretch_done_hint_body">앉은 시간을 0분으로 되돌렸어요.</string>
+    <string name="stretch_pain">아파요 · 이 동작 건너뛰기</string>
+    <string name="stretch_pain_skipped">건너뛰었어요. 아프면 무리하지 마세요.</string>
     <string name="stretch_close">닫기</string>
 </resources>

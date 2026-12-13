@@ -16,9 +16,15 @@ object AppLanguage {
     private const val PREFS = "app_language"
     private const val KEY_TAG = "tag"
 
-    /** Switches between Korean and English based on the language [context] is showing now. */
-    fun toggle(context: Context) {
-        val tag = if (context.resources.configuration.locales[0].language == "ko") "en" else "ko"
+    /** Language tags offered in Settings, in display order. */
+    val TAGS = listOf("ko", "en")
+
+    /** The language [context] is showing now ("ko" or "en"). */
+    fun current(context: Context): String =
+        if (context.resources.configuration.locales[0].language == "ko") "ko" else "en"
+
+    /** Shows the app in [tag] from now on. */
+    fun set(context: Context, tag: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { putString(KEY_TAG, tag) }
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag))
     }
