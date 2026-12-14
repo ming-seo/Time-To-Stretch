@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "My neck posture": what the phone reads right now, in plain words. Developer details are debug builds only. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/grouped_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:id="@+id/tvOff"
+            style="@style/Text.TTS.SectionFooter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/neck_tracking_off"
+            android:textColor="@color/orange"
+            android:visibility="gone" />
+
+        <TextView
+            style="@style/Text.TTS.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/neck_section_now" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.TTS.InsetGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    style="@style/Widget.TTS.Row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/neck_row_angle" />
+
+                    <TextView
+                        android:id="@+id/tvThetaC"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View
+                    style="@style/Widget.TTS.Separator"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="16dp" />
+
+                <LinearLayout
+                    style="@style/Widget.TTS.Row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/neck_row_tilt" />
+
+                    <TextView
+                        android:id="@+id/tvTilt"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View
+                    style="@style/Widget.TTS.Separator"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="16dp" />
+
+                <LinearLayout
+                    style="@style/Widget.TTS.Row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/neck_row_screen" />
+
+                    <TextView
+                        android:id="@+id/tvScreenInUse"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/Text.TTS.SectionHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/neck_section_minute" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.TTS.InsetGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    style="@style/Widget.TTS.Row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/neck_row_last_minute" />
+
+                    <TextView
+                        android:id="@+id/tvLastCycle"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <View
+                    style="@style/Widget.TTS.Separator"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="16dp" />
+
+                <LinearLayout
+                    style="@style/Widget.TTS.Row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Text.TTS.Body"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/neck_row_load" />
+
+                    <TextView
+                        android:id="@+id/tvDebt"
+                        style="@style/Text.TTS.Value"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
